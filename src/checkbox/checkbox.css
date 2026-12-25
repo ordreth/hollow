@@ -1,0 +1,150 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  /* a box inside its label: the text flows beside it, links and all */
+  label:has(> [data-checkbox]) {
+    align-self: flex-start;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  label > :where([data-checkbox]) {
+    margin-inline-end: 0.5rem;
+  }
+
+  /* data-checkbox, not data-part: as the trigger of a tooltip it carries the part of that one */
+  [data-checkbox] {
+    --checkbox-size: 1.25rem;
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
+    padding: 0;
+    /* darker than --ui-border: the edge is all there is to see of an empty box */
+    border: 1px solid color-mix(in srgb, var(--ui-text) 50%, var(--ui-surface));
+    border-radius: calc(var(--ui-radius) / 2);
+    background: var(--ui-surface);
+    color: var(--ui-surface);
+    vertical-align: middle;
+    transition:
+      background-color var(--ui-duration),
+      border-color var(--ui-duration);
+  }
+
+  /* outside a Field, Base UI does not hear of a disabled Fieldset, and a press would still tick the box */
+  :where(fieldset:disabled) [data-checkbox] {
+    pointer-events: none;
+  }
+
+  [data-checkbox]:is([data-checked], [data-indeterminate]) {
+    border-color: var(--ui-accent);
+    background: var(--ui-accent);
+  }
+
+  [data-checkbox][data-invalid] {
+    border-color: var(--ui-danger);
+  }
+
+  [data-checkbox]:is([data-disabled], fieldset:where(:disabled) *) {
+    opacity: 0.5;
+  }
+
+  [data-checkbox]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  [data-part="checkbox-indicator"] {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--checkbox-size) * 0.8);
+    line-height: 1;
+    transition:
+      opacity var(--ui-duration),
+      scale var(--ui-duration);
+  }
+
+  [data-part="checkbox-indicator"][data-starting-style],
+  [data-part="checkbox-indicator"][data-ending-style] {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  /* borders, not backgrounds: forced colours keep them */
+  [data-part="checkbox-indicator"]:empty::before {
+    content: "";
+    width: 30%;
+    height: 55%;
+    margin-block-end: 10%;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+  }
+
+  /* a mixed box is a dash, whatever the sign */
+  [data-part="checkbox-indicator"][data-indeterminate] {
+    font-size: 0;
+  }
+
+  [data-part="checkbox-indicator"][data-indeterminate] > * {
+    display: none;
+  }
+
+  [data-part="checkbox-indicator"][data-indeterminate]::before {
+    content: "";
+    width: 55%;
+    height: 0;
+    margin: 0;
+    border: solid currentColor;
+    border-width: 2px 0 0;
+    rotate: none;
+  }
+
+  /* what is said about one choice of a group starts under its label */
+  [data-part="field-item"]:has([data-checkbox]) > [data-part="field-description"] {
+    padding-inline-start: 1.75rem;
+  }
+
+  /* the second selector wins over the gap of a Fieldset that renders the group */
+  :is([data-checkbox-group], [data-checkbox-group][data-part]) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  @media (hover: hover) {
+    [data-checkbox]:hover:not([data-disabled], [data-readonly], [data-invalid], fieldset:where(:disabled) *) {
+      border-color: var(--ui-accent);
+    }
+  }
+
+  /* a finger needs more than a pointer: a larger box, and a target larger than the box */
+  @media (any-pointer: coarse) {
+    [data-checkbox] {
+      --checkbox-size: 1.5rem;
+    }
+
+    [data-checkbox]::after {
+      content: "";
+      position: absolute;
+      inset: -0.625rem;
+    }
+
+    [data-part="field-item"]:has([data-checkbox]) > [data-part="field-description"] {
+      padding-inline-start: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-checkbox],
+    [data-part="checkbox-indicator"] {
+      transition: none;
+    }
+  }
+}

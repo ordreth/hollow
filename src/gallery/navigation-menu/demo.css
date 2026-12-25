@@ -1,0 +1,74 @@
+/* What the examples of NavigationMenu are laid out with: the component's own looks are its stylesheet. */
+
+/* all docs load together: only what carries a site class is dressed here */
+.site-cards,
+.site-rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(28rem, 100vw - 2rem);
+}
+
+.site-rows {
+  width: min(13rem, 100vw - 2rem);
+}
+
+.site-cards b,
+.site-cards span {
+  display: block;
+}
+
+.site-cards span {
+  color: var(--soft);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 30rem) {
+  .site-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.site-side {
+  width: min(15rem, 100%);
+}
+
+.site-side [data-part="navigation-menu-trigger"] {
+  justify-content: space-between;
+}
+
+.site-side-sign {
+  display: inline-block;
+}
+
+.site-why {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.site-why output {
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+.demo > :is(nav[data-part="navigation-menu-root"], .site-why) {
+  margin: 1rem;
+}
+
+/* room under the anatomy's own menu for its popup */
+.site-slot {
+  position: relative;
+  min-height: 8rem;
+}
+
+.site-slot > p {
+  color: var(--soft);
+  font-size: 0.9rem;
+}

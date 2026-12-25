@@ -1,0 +1,71 @@
+/* What the examples of Tooltip are laid out with: the component's own looks are its stylesheet. */
+
+.dock {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--solid);
+  box-shadow: 0 1.25rem 2.5rem rgb(10 0 40 / 0.18);
+}
+
+.dock [data-part="tooltip-trigger"],
+.copied [data-part="tooltip-trigger"] {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 0.85rem;
+  font-size: 1.15rem;
+  transition:
+    translate 220ms cubic-bezier(0.3, 1.8, 0.5, 1),
+    background-color 160ms;
+}
+
+.dock [data-part="tooltip-trigger"]:is(:hover, :focus-visible, [data-popup-open]) {
+  background: color-mix(in oklab, var(--n1) 16%, var(--solid));
+  translate: 0 -3px;
+}
+
+.dock .chip {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--ui-border);
+}
+
+[data-part="tooltip-popup"] kbd {
+  min-width: 0;
+  margin-inline: 0.35rem 0;
+  padding: 0 0.3rem;
+  border: 1px solid;
+  border-radius: 0.3rem;
+  background: none;
+  font-size: 0.75em;
+}
+
+/* a wide target: a wave to run a pointer along */
+.demo .tide {
+  position: relative;
+  overflow: hidden;
+  width: min(20rem, 80vw);
+  min-height: 5rem;
+  align-items: flex-end;
+  border-radius: 1.25rem;
+  font-weight: 600;
+  background:
+    radial-gradient(60% 55% at 25% 108%, color-mix(in oklab, var(--n2) 35%, transparent) 98%, transparent),
+    radial-gradient(70% 45% at 80% 110%, color-mix(in oklab, var(--n1) 30%, transparent) 98%, transparent), var(--solid);
+}
+
+.copied {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.copied output {
+  min-height: 1.5em;
+  color: var(--soft);
+  font-size: 0.9rem;
+}

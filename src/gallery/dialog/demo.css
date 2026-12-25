@@ -1,0 +1,118 @@
+/* a dialog that opens inside a box of the page instead of over it, for the anatomy and the keyboard */
+
+/* in the page it takes the page's own layers, under the sticky menu */
+[data-part="dialog-portal"]:has(> .dialog-inline) {
+  z-index: auto;
+}
+
+/* the portal is an empty line */
+:root[data-xray] [data-part="dialog-portal"] {
+  outline: none;
+}
+
+.dialog-box {
+  width: min(17rem, 100%);
+  padding-block: 1rem;
+}
+
+/* room kept for it, so that nothing jumps when it opens */
+.dialog-slot {
+  min-height: 14rem;
+}
+
+/* the panel beside the planes is tall: the stage stays at the top of it */
+.exploder:has(.dialog-driver) {
+  align-items: start;
+}
+
+/* the site's h2 is a headline, and a dialog's title is not one */
+[data-part="dialog-title"]:not([data-bare]) {
+  font-size: 1.5rem;
+  font-variation-settings:
+    "wdth" 92,
+    "wght" 700;
+  line-height: 1.2;
+}
+
+.dialog-inline[data-part="dialog-viewport"] {
+  position: static;
+  overflow: visible;
+  padding: 0.5rem 0 0;
+}
+
+.dialog-inline > [data-part="dialog-popup"] {
+  margin: 0;
+  padding: 1.25rem;
+  text-align: start;
+}
+
+.dialog-field {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+
+/* the playground: a small desk that steps back while the dialog is open, and a tape of what happened */
+
+.dialog-stage {
+  align-content: center;
+  gap: 1.5rem;
+  padding: 3.5rem 1.25rem 1.25rem;
+  perspective: 900px;
+}
+
+.dialog-desk {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  width: min(24rem, 100%);
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--panel);
+}
+
+.dialog-desk i {
+  height: 3.5rem;
+  border-radius: 0.6rem;
+  background: var(--beam);
+  opacity: 0.28;
+}
+
+.dialog-desk i:first-child {
+  grid-column: 1 / -1;
+  height: 1rem;
+  opacity: 0.55;
+}
+
+.dialog-tape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  width: 100%;
+}
+
+.dialog-tape li {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--solid);
+  font: 600 0.75rem var(--mono);
+}
+
+.dialog-tape li:last-child {
+  border-color: var(--n1);
+  color: var(--n1);
+}

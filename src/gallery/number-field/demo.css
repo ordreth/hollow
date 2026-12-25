@@ -1,0 +1,114 @@
+/* What the pages of NumberField are laid out with: the component's own looks are its stylesheet. */
+
+/* field/demo.css sizes every Field of a demo by a track that is sized by the Field: ours keep their own width */
+.demo > [data-part="field-root"]:has([data-part="number-field-root"]) {
+  width: auto;
+}
+
+.demo > div:has(> [data-part="field-root"] [data-part="number-field-root"]) {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  padding-block: 1rem;
+}
+
+/* the site centres what is in a demo's form: ours keeps its own layout, at a width that suits a form */
+.demo form[data-part="form-root"]:has([data-part="number-field-root"]) > :is(button, output) {
+  justify-self: center;
+}
+
+.number-field-specimen [data-part="number-field-root"],
+.number-field-specimen [data-part="number-field-group"] {
+  width: min(14rem, 100vw - 5rem);
+}
+
+.number-field-stage {
+  align-content: center;
+  justify-items: center;
+  gap: 2rem;
+  padding: 2rem 1.25rem;
+}
+
+.number-field-bench {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: min(20rem, 100%);
+  font-size: 1.5rem;
+}
+
+.number-field-bench [data-part="number-field-root"] {
+  align-items: center;
+  width: 100%;
+}
+
+.number-field-bench [data-part="number-field-group"] {
+  width: 100%;
+}
+
+.number-field-bench [data-part="number-field-scrub-area"] {
+  font: 500 0.8rem / 1.6 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* a hundred ore cars: as many are full as the number says */
+.number-field-ore {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 3px;
+  width: min(24rem, 100%);
+}
+
+.number-field-ore i {
+  aspect-ratio: 1;
+  border-radius: 30%;
+  background: var(--line);
+  scale: 0.6;
+  transition:
+    scale 320ms cubic-bezier(0.3, 1.9, 0.5, 1),
+    background-color 160ms;
+}
+
+.number-field-ore i[data-on] {
+  background: var(--n1);
+  scale: 1;
+}
+
+.number-field-ore i[data-on]:nth-child(3n) {
+  background: var(--n2);
+}
+
+.number-field-ore i[data-on]:nth-child(7n) {
+  background: var(--n3);
+}
+
+/* with no surface there is little to see: the stage draws where the parts are */
+.number-field-stage [data-part="number-field-group"][data-bare] {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem;
+  border: 1px dashed;
+}
+
+.number-field-stage [data-part="number-field-input"][data-bare] {
+  min-width: 0;
+  width: 9rem;
+  border: 1px solid;
+  text-align: center;
+}
+
+.number-field-stage :is([data-part="number-field-decrement"], [data-part="number-field-increment"])[data-bare] {
+  min-width: 2rem;
+  border: 1px solid;
+}
+
+.number-field-stage [data-part="number-field-scrub-area"][data-bare] {
+  border-block-end: 1px dashed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .number-field-ore i {
+    transition: none;
+  }
+}

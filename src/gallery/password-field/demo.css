@@ -1,0 +1,102 @@
+/* What the pages of PasswordField are laid out with: the component's own looks are its stylesheet. */
+
+/* field/demo.css sizes every Field of a demo by a track that is sized by the Field: ours keeps a width of its own */
+.demo > [data-part="field-root"]:has([data-part="password-field-group"]) {
+  width: min(18rem, 100vw - 5rem);
+}
+
+.demo form[data-part="form-root"]:has([data-part="password-field-group"]) {
+  width: min(20rem, 100%);
+}
+
+.demo form[data-part="form-root"]:has([data-part="password-field-group"]) > meter {
+  width: 100%;
+}
+
+.password-field-stage {
+  align-content: center;
+  justify-items: center;
+  gap: 2.5rem;
+  padding: 2rem 1.25rem;
+}
+
+.password-field-bench {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  width: min(22rem, 100%);
+}
+
+.password-field-bench [data-part="password-field-group"] {
+  width: 100%;
+  font-size: 1.35rem;
+}
+
+.password-field-bench output {
+  color: var(--soft);
+  font: 500 0.8rem / 1.6 var(--mono);
+}
+
+/* a crystal for each character; with the password shown, the lamp is on them */
+.password-field-vein {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 0.35rem;
+  width: min(24rem, 100%);
+}
+
+.password-field-vein i {
+  aspect-ratio: 1;
+  border-radius: 20%;
+  background: var(--line);
+  rotate: 45deg;
+  scale: 0.45;
+  transition:
+    scale 320ms cubic-bezier(0.3, 1.9, 0.5, 1),
+    background-color 160ms,
+    box-shadow 240ms;
+}
+
+.password-field-vein i[data-on] {
+  background: var(--n1);
+  scale: 0.75;
+}
+
+.password-field-vein i[data-on]:nth-child(3n) {
+  background: var(--n2);
+}
+
+.password-field-vein i[data-on]:nth-child(5n) {
+  background: var(--n3);
+}
+
+.password-field-stage[data-lit] .password-field-vein i[data-on] {
+  box-shadow: 0 0 0.9rem 0.15rem color-mix(in oklab, var(--n1) 70%, transparent);
+  scale: 0.9;
+}
+
+/* with no surface there is little to see: the stage draws where the parts are */
+.password-field-stage [data-part="password-field-group"][data-bare] {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem;
+  border: 1px dashed;
+}
+
+.password-field-stage [data-part="password-field-input"][data-bare] {
+  min-width: 0;
+  width: 11rem;
+  border: 1px solid;
+}
+
+.password-field-stage [data-part="password-field-toggle"][data-bare] {
+  min-width: 2rem;
+  min-height: 2rem;
+  border: 1px solid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .password-field-vein i {
+    transition: none;
+  }
+}

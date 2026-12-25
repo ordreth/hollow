@@ -1,0 +1,20 @@
+# Headers of the gallery on Cloudflare. Paths are the public ones, under /hollow.
+
+/hollow/*
+  # Scripts are the gallery's own files only. Styles may be inline: the playgrounds and Base UI add <style> elements.
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+# their names change with their contents
+/hollow/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# keep the workers.dev address out of search results
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

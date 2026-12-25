@@ -1,0 +1,108 @@
+/* What the gallery needs around Calendar: the component's own looks are its stylesheet. Every selector starts with a
+   name of this page, since the styles of all pages load together. */
+
+/* the page styles every cell of a table as one of its own: back to what the component says */
+[data-part="calendar-root"] :is(th, td) {
+  padding: revert-layer;
+  border: revert-layer;
+  color: revert-layer;
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  text-align: revert-layer;
+  vertical-align: revert-layer;
+}
+
+/* a demo sizes its column to the content, which would keep a month from shrinking in a narrow one */
+.demo:has([data-part="calendar-root"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.calendar-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 1rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.25rem 0.25rem;
+  text-align: center;
+}
+
+.calendar-sheet [data-part="calendar-root"]:not([data-bare]) {
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--solid);
+}
+
+.calendar-sheet output {
+  color: var(--soft);
+  font: 600 1.05rem / 1.4 var(--display);
+}
+
+.calendar-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* a day someone else has, and a night of full moon */
+.calendar-booked {
+  text-decoration: line-through;
+}
+
+.calendar-moon > * {
+  background: radial-gradient(circle at 80% 20%, var(--n4) 0 0.16rem, transparent 0.2rem);
+}
+
+.calendar-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  color: var(--soft);
+  font-size: 0.85rem;
+  list-style: none;
+}
+
+.calendar-stage {
+  align-content: center;
+  padding: 1rem;
+}
+
+.calendar-stage [data-part="calendar-root"]:not([data-bare]) {
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--solid);
+  box-shadow: var(--ui-shadow);
+}
+
+.calendar-stage output {
+  margin-block-start: 1rem;
+  color: var(--soft);
+  text-align: center;
+}
+
+/* the anatomy's live month, in a panel narrower than a phone */
+.calendar-driver {
+  display: grid;
+  justify-items: center;
+}
+
+.calendar-anatomy .calendar-driver [data-part="calendar-root"]:not([data-bare]) {
+  --calendar-cell: 1.9rem;
+}
+
+.calendar-anatomy > * {
+  box-sizing: border-box;
+}
+
+/* the surface taken off this one calendar: gallery.css reverts only what carries the mark */
+.calendar-stage [data-bare] [data-part^="calendar-"] {
+  all: revert;
+}

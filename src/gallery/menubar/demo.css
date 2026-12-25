@@ -1,0 +1,70 @@
+/* What the pages of Menubar are laid out with: the component's own looks are its stylesheet. Every selector starts
+   with a name of this page, since the styles of all pages load together. */
+
+/* a demo sizes its column to the content, which would let a bar spill out of a narrow one */
+.demo:has([data-part="menubar-root"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.menubar-room,
+.menubar-keys {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 1rem;
+}
+
+.menubar-room output,
+.menubar-scene output {
+  min-height: 1.5em;
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+.menubar-stage {
+  padding: 1.5rem 1rem;
+}
+
+.menubar-scene {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1.5rem;
+  max-width: 100%;
+}
+
+/* with the surface off a bar has no looks at all: this shows where it is */
+.menubar-scene [data-part="menubar-root"][data-bare] {
+  outline: 1px dashed;
+}
+
+.menubar-stage-set {
+  width: 14rem;
+  max-width: 100%;
+}
+
+.menubar-stage-set .backdrop {
+  fill: #2b2d5c;
+}
+
+.menubar-stage-set[data-mood="Dawn"] .backdrop {
+  fill: #7d5a86;
+}
+
+.menubar-stage-set[data-mood="Noon"] .backdrop {
+  fill: #3f7fb5;
+}
+
+.menubar-stage-set .beam {
+  fill: rgb(255 244 200 / 0.45);
+}
+
+.menubar-stage-set .boards {
+  fill: #6b4a35;
+}
+
+.menubar-stage-set .lamp {
+  fill: #ffd766;
+}

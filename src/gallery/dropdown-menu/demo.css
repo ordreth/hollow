@@ -1,0 +1,121 @@
+/* What the examples of DropdownMenu are laid out with: the component's own looks are its stylesheet. */
+
+.log {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+}
+
+.log output,
+.moorings output {
+  min-height: 1.5em;
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+/* the site's buttons are pills, and a menu button is a control of the page */
+:is(.demo, .driver, .puck, .keyboard-specimen) [data-part="dropdown-menu-trigger"]:not([data-bare]) {
+  min-height: 2.75rem;
+  border-radius: 0.85rem;
+  font-weight: 600;
+  transition:
+    translate 220ms cubic-bezier(0.3, 1.8, 0.5, 1),
+    background-color 160ms;
+}
+
+:is(.demo, .driver, .keyboard-specimen) [data-part="dropdown-menu-trigger"]:is(:hover, [data-popup-open]) {
+  background: color-mix(in oklab, var(--n1) 16%, var(--solid));
+  translate: 0 -2px;
+}
+
+[data-part="dropdown-menu-popup"] .danger {
+  color: var(--ui-danger);
+}
+
+[data-part="dropdown-menu-popup"] .danger[data-highlighted] {
+  background: var(--ui-danger);
+  color: var(--ui-surface);
+}
+
+/* a list too long for its menu */
+[data-part="dropdown-menu-popup"].short {
+  max-height: min(14rem, var(--available-height));
+}
+
+/* a chart to draw on */
+/* the button beside it, so that the menu does not hide what it changes */
+.chart {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+}
+
+.chart svg {
+  width: 22rem;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--solid);
+  box-shadow: 0 1.25rem 2.5rem rgb(10 0 40 / 0.18);
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart .water {
+  fill: color-mix(in oklab, var(--n2) 35%, transparent);
+  stroke: var(--n2);
+  transition:
+    fill 400ms,
+    stroke 400ms;
+}
+
+.chart[data-sea="Storm"] .water {
+  fill: color-mix(in oklab, var(--n3) 45%, transparent);
+  stroke: var(--n3);
+}
+
+.chart .soundings {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.chart .course {
+  stroke: var(--n1);
+  stroke-width: 3;
+}
+
+.chart .lighthouse {
+  stroke: var(--n4);
+}
+
+.moorings {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: min(18rem, 100%);
+}
+
+.moorings ul {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moorings li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.35rem 0.35rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--solid);
+  font-weight: 600;
+}

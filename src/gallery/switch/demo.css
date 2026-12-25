@@ -1,0 +1,112 @@
+/* What the pages of Switch are laid out with: the component's own looks are its stylesheet. Every selector starts
+   with a name of this page, since the styles of all pages load together. */
+
+/* the page of Field gives a field alone in a demo a width: a switch and its words take their own */
+.demo > [data-part="field-root"]:has([data-switch]) {
+  width: auto;
+}
+
+.demo:not(.demo-row) > [data-part="fieldset-root"]:has([data-switch]) {
+  padding-block: 1.25rem;
+}
+
+/* the panel of the anatomy lays its labels out for sliders */
+.driver label:has(> [data-switch]) {
+  display: block;
+  font-weight: 400;
+}
+
+.switch-stage {
+  padding: 1.5rem 1rem;
+  transition: background-color 300ms;
+}
+
+.switch-stage[data-lit] {
+  background: color-mix(in oklab, var(--n4) 9%, transparent);
+}
+
+.switch-card {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: min(18rem, 100%);
+}
+
+/* the lamp the switch of the playground lights */
+.switch-lantern {
+  width: 5rem;
+  height: 5rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  transition:
+    background-color 300ms,
+    box-shadow 300ms,
+    scale 420ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.switch-stage[data-lit] .switch-lantern {
+  border-color: transparent;
+  background: var(--n4);
+  box-shadow: 0 0 4rem 1rem color-mix(in oklab, var(--n4) 55%, transparent);
+  scale: 1.1;
+}
+
+/* with the surface off a switch has no looks at all: this shows where it is */
+.switch-card [data-switch][data-bare] {
+  display: inline-block;
+  min-width: 2em;
+  min-height: 1em;
+  outline: 1px dashed;
+}
+
+:is(.switch-card, .keyboard-specimen .switch-log) button[type="submit"] {
+  justify-self: center;
+  padding: 0.45rem 1.1rem;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.switch-card > output,
+.keyboard-specimen .switch-log output {
+  text-align: center;
+}
+
+.keyboard-specimen .switch-log {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.switch-lamps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-block-start: 0.6rem;
+}
+
+.switch-lamps li {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--soft);
+  font: 500 0.65rem / 1.6 var(--mono);
+  transition:
+    background-color 180ms,
+    color 180ms,
+    scale 260ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.switch-lamps li[data-on] {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--bg);
+  scale: 1.08;
+}
+
+.switch-specimen-name {
+  position: absolute;
+  color: var(--ui-text);
+  white-space: nowrap;
+}

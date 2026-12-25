@@ -1,0 +1,115 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  /* with the role, to weigh more than a Fieldset's own rules whichever sheet was imported first */
+  [role="radiogroup"][data-radio-group] {
+    display: flex;
+    flex-direction: column;
+    /* for an app that lays the choices in a row */
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--ui-text);
+  }
+
+  /* and there the legend keeps a line of its own */
+  [data-radio-group] > [data-part="fieldset-legend"] {
+    width: 100%;
+  }
+
+  [data-radio-group] [data-part="field-label"]:has(> [data-radio]) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  [data-radio-group] [data-part="field-label"]:has(> :is([data-disabled], [data-readonly])[data-radio]) {
+    cursor: default;
+  }
+
+  /* under the text of its label, past the circle and the gap */
+  [data-radio-group] [data-part="field-item"] > [data-part="field-description"] {
+    display: block;
+    padding-inline-start: 1.75rem;
+  }
+
+  [data-radio] {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    /* an empty circle is all there is to see of a choice: darker than a text field's border */
+    border: 1px solid color-mix(in srgb, var(--ui-border) 60%, var(--ui-text));
+    border-radius: 50%;
+    background: var(--ui-surface);
+    color: var(--ui-accent);
+    cursor: pointer;
+    user-select: none;
+    transition: border-color var(--ui-duration);
+  }
+
+  [data-radio][data-checked] {
+    border-color: var(--ui-accent);
+  }
+
+  [data-radio][data-invalid] {
+    border-color: var(--ui-danger);
+  }
+
+  [data-radio]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  [data-radio][data-readonly] {
+    cursor: default;
+  }
+
+  [data-radio][data-disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  [data-part="radio-group-indicator"] {
+    display: flex;
+    font-size: 0.875rem;
+    line-height: 1;
+    transition:
+      opacity var(--ui-duration),
+      scale var(--ui-duration);
+  }
+
+  /* with nothing in the slot, a dot */
+  [data-part="radio-group-indicator"]:empty {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  [data-part="radio-group-indicator"][data-starting-style],
+  [data-part="radio-group-indicator"][data-ending-style] {
+    opacity: 0;
+    scale: 0;
+  }
+
+  /* forced colours drop backgrounds, and the dot is one */
+  @media (forced-colors: active) {
+    [data-part="radio-group-indicator"]:empty {
+      background: CanvasText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-radio],
+    [data-part="radio-group-indicator"] {
+      transition: none;
+    }
+  }
+}

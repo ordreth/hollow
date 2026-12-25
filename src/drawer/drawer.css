@@ -1,0 +1,334 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  [data-part="drawer-trigger"],
+  [data-part="drawer-close"] {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font: inherit;
+  }
+
+  :is([data-part="drawer-trigger"], [data-part="drawer-close"]):focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  :is([data-part="drawer-trigger"], [data-part="drawer-close"])[data-disabled] {
+    opacity: 0.5;
+  }
+
+  [data-part="drawer-title"] {
+    margin: 0 0 0.5rem;
+    font-size: 1.25em;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  [data-part="drawer-description"] {
+    margin: 0 0 1rem;
+  }
+
+  /* a button that is only its sign. :where keeps it under a Button rendered here, whichever stylesheet comes first */
+  [data-part="drawer-close"]:where([data-icon-only]) {
+    flex: none;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--ui-radius) - 0.25rem);
+    background: none;
+    color: inherit;
+  }
+
+  /* and in the popup itself it goes to the corner, where the title leaves room for it */
+  [data-part="drawer-popup"] > [data-part="drawer-close"][data-icon-only] {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+  }
+
+  [data-part="drawer-popup"]:has(> [data-part="drawer-close"][data-icon-only]) > [data-part="drawer-title"] {
+    padding-inline-end: 2rem;
+  }
+
+  /* the layer is on the portal, not on what is in it: a Select or a second drawer opened from here is portalled
+     inside, and what it lays over the page has to land on top of this backdrop and box */
+  [data-part="drawer-portal"] {
+    position: relative;
+    z-index: var(--ui-layer);
+  }
+
+  /* lighter as the drawer is swiped away */
+  [data-part="drawer-backdrop"] {
+    position: fixed;
+    inset: 0;
+    background: var(--ui-backdrop);
+    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    transition: opacity calc(var(--ui-duration) * 3);
+  }
+
+  [data-part="drawer-viewport"] {
+    position: fixed;
+    inset: 0;
+    /* without a backdrop the page around the popup stays usable */
+    pointer-events: none;
+  }
+
+  /* not while it is kept mounted and closed, which `hidden` says */
+  [data-part="drawer-viewport"]:not([hidden]) {
+    display: flex;
+  }
+
+  /* with one, and over another drawer, a press beside the popup belongs to this drawer */
+  [data-part="drawer-backdrop"] + [data-part="drawer-viewport"],
+  [data-part="drawer-viewport"][data-nested] {
+    pointer-events: auto;
+  }
+
+  /* which edge it sits on follows from the way it is swiped away */
+  [data-part="drawer-popup"] {
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.5rem;
+    /* a word longer than a narrow screen breaks, instead of widening the box */
+    overflow-wrap: break-word;
+    border: 0 solid var(--ui-border);
+    outline: none;
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    box-shadow: var(--ui-shadow);
+    transition:
+      transform calc(var(--ui-duration) * 3) cubic-bezier(0.32, 0.72, 0, 1),
+      scale calc(var(--ui-duration) * 3),
+      translate calc(var(--ui-duration) * 3),
+      height calc(var(--ui-duration) * 3);
+  }
+
+  [data-part="drawer-popup"][data-open] {
+    pointer-events: auto;
+  }
+
+  [data-part="drawer-popup"]:is([data-swipe-direction="down"], [data-swipe-direction="up"]) {
+    width: 100%;
+    height: var(--drawer-height, auto);
+    max-height: calc(100% - 3rem);
+    /* the snap point pushes the drawer down or up; the padding keeps the end of the Body on the screen */
+    transform: translate(
+      var(--drawer-swipe-movement-x, 0px),
+      calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px))
+    );
+  }
+
+  [data-part="drawer-popup"][data-swipe-direction="down"] {
+    align-self: flex-end;
+    padding-bottom: max(
+      calc(1.5rem + env(safe-area-inset-bottom, 0px) + var(--drawer-keyboard-inset, 0px)),
+      var(--drawer-snap-point-offset, 0px)
+    );
+    border-top-width: 1px;
+    border-radius: calc(var(--ui-radius) * 2) calc(var(--ui-radius) * 2) 0 0;
+    transform-origin: center top;
+  }
+
+  /* something to take hold of */
+  [data-part="drawer-popup"][data-swipe-direction="down"]::before {
+    content: "";
+    display: block;
+    flex: none;
+    width: 3rem;
+    height: 0.25rem;
+    margin: -0.75rem auto 0.75rem;
+    border-radius: 99px;
+    background: var(--ui-border);
+  }
+
+  [data-part="drawer-popup"][data-swipe-direction="up"] {
+    align-self: flex-start;
+    padding-top: max(1.5rem, calc(-1 * var(--drawer-snap-point-offset, 0px)));
+    border-bottom-width: 1px;
+    border-radius: 0 0 calc(var(--ui-radius) * 2) calc(var(--ui-radius) * 2);
+    transform-origin: center bottom;
+  }
+
+  [data-part="drawer-popup"]:is([data-swipe-direction="left"], [data-swipe-direction="right"]) {
+    width: min(24rem, calc(100% - 3rem));
+    transform: translateX(var(--drawer-swipe-movement-x, 0px));
+  }
+
+  [data-part="drawer-popup"][data-swipe-direction="right"] {
+    margin-left: auto;
+    border-left-width: 1px;
+    transform-origin: left center;
+  }
+
+  [data-part="drawer-popup"][data-swipe-direction="left"] {
+    border-right-width: 1px;
+    transform-origin: right center;
+  }
+
+  /* with a Body, that is what scrolls, and whatever is before and after it stays */
+  [data-part="drawer-popup"]:has(> [data-part="drawer-body"]):not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-part="drawer-body"] {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  [data-part="drawer-body"]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: -2px;
+  }
+
+  /* off its edge while it comes and goes */
+  [data-part="drawer-popup"][data-swipe-direction="down"]:is([data-starting-style], [data-ending-style]) {
+    transform: translateY(100%);
+  }
+
+  [data-part="drawer-popup"][data-swipe-direction="up"]:is([data-starting-style], [data-ending-style]) {
+    transform: translateY(-100%);
+  }
+
+  [data-part="drawer-popup"][data-swipe-direction="right"]:is([data-starting-style], [data-ending-style]) {
+    transform: translateX(100%);
+  }
+
+  [data-part="drawer-popup"][data-swipe-direction="left"]:is([data-starting-style], [data-ending-style]) {
+    transform: translateX(-100%);
+  }
+
+  [data-part="drawer-backdrop"]:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+  }
+
+  /* a hard swipe finishes sooner */
+  :is([data-part="drawer-popup"], [data-part="drawer-backdrop"])[data-ending-style] {
+    transition-duration: calc(var(--drawer-swipe-strength, 1) * var(--ui-duration) * 3);
+  }
+
+  /* under a finger it follows at once */
+  :is([data-part="drawer-popup"], [data-part="drawer-backdrop"])[data-swiping] {
+    transition-duration: 0s;
+    user-select: none;
+  }
+
+  /* steps back behind a drawer opened from it; `scale` and `translate` leave `transform` to the swipe */
+  [data-part="drawer-popup"][data-nested-drawer-open] {
+    overflow: hidden;
+    scale: calc(1 - 0.05 * var(--nested-drawers));
+  }
+
+  [data-part="drawer-popup"][data-nested-drawer-open]:is([data-swipe-direction="down"], [data-swipe-direction="up"]) {
+    height: var(--drawer-frontmost-height, var(--drawer-height));
+  }
+
+  [data-part="drawer-popup"][data-nested-drawer-open][data-swipe-direction="down"] {
+    translate: 0 calc(-1rem * var(--nested-drawers));
+  }
+
+  [data-part="drawer-popup"][data-nested-drawer-open][data-swipe-direction="up"] {
+    translate: 0 calc(1rem * var(--nested-drawers));
+  }
+
+  [data-part="drawer-popup"][data-nested-drawer-open][data-swipe-direction="right"] {
+    translate: calc(-1rem * var(--nested-drawers)) 0;
+  }
+
+  [data-part="drawer-popup"][data-nested-drawer-open][data-swipe-direction="left"] {
+    translate: calc(1rem * var(--nested-drawers)) 0;
+  }
+
+  [data-part="drawer-popup"][data-nested-drawer-open]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--ui-backdrop);
+  }
+
+  /* the strip at the edge it opens from; `data-swipe-direction` here is the way that opens */
+  [data-part="drawer-swipe-area"] {
+    position: fixed;
+    z-index: var(--ui-layer);
+  }
+
+  [data-part="drawer-swipe-area"][data-swipe-direction="up"] {
+    inset: auto 0 0;
+    height: 1.5rem;
+  }
+
+  [data-part="drawer-swipe-area"][data-swipe-direction="down"] {
+    inset: 0 0 auto;
+    height: 1.5rem;
+  }
+
+  [data-part="drawer-swipe-area"][data-swipe-direction="left"] {
+    inset: 0 0 0 auto;
+    width: 1.5rem;
+  }
+
+  [data-part="drawer-swipe-area"][data-swipe-direction="right"] {
+    inset: 0 auto 0 0;
+    width: 1.5rem;
+  }
+
+  /* the page stepping back, and what shows around it; the app puts both in a positioned box */
+  [data-part="drawer-indent-background"] {
+    position: absolute;
+    inset: 0;
+    background: var(--ui-text);
+  }
+
+  [data-part="drawer-indent"] {
+    position: relative;
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    transform-origin: center top;
+    transition:
+      scale calc(var(--ui-duration) * 3),
+      translate calc(var(--ui-duration) * 3),
+      border-radius calc(var(--ui-duration) * 3);
+  }
+
+  [data-part="drawer-indent"][data-active] {
+    scale: calc(0.96 + 0.04 * var(--drawer-swipe-progress, 0));
+    translate: 0 calc(0.5rem * (1 - var(--drawer-swipe-progress, 0)));
+    border-radius: calc(var(--ui-radius) * 2 * (1 - var(--drawer-swipe-progress, 0)));
+  }
+
+  /* a finger needs more than a pointer */
+  @media (any-pointer: coarse) {
+    [data-part="drawer-close"][data-icon-only] {
+      min-width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    [data-part="drawer-popup"]:has(> [data-part="drawer-close"][data-icon-only]) > [data-part="drawer-title"] {
+      padding-inline-end: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="drawer-backdrop"],
+    [data-part="drawer-popup"],
+    [data-part="drawer-indent"] {
+      transition: none;
+    }
+  }
+}

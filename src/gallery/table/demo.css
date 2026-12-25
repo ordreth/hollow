@@ -1,0 +1,95 @@
+/* What the pages of Table are laid out with: the component's own looks are its stylesheet. */
+
+/* the site dresses every table for its API lists; these show their own look */
+[data-part="table-root"]:not([data-bare]) {
+  width: revert-layer;
+  border-collapse: revert-layer;
+}
+
+:is(
+  [data-part="table-column-header"],
+  [data-part="table-row-header"],
+  [data-part="table-cell"],
+  [data-part="table-empty"]
+):not([data-bare]) {
+  padding: revert-layer;
+  border-block-end: revert-layer;
+  color: revert-layer;
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  text-align: revert-layer;
+  vertical-align: revert-layer;
+}
+
+/* a table takes the width it is given, and one that scrolls must not widen the page */
+.demo:not(.demo-row) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.demo > :is([data-part="table-root"], [data-part="table-scroller"]),
+.demo > div:has(> [data-part="table-root"]) {
+  box-sizing: border-box;
+  width: min(30rem, 100% - 2rem);
+  margin-block: 1rem;
+}
+
+.demo [data-part="table-root"]:not([data-bare]) {
+  border-radius: var(--ui-radius);
+}
+
+.demo output {
+  color: var(--soft);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.table-stage {
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+}
+
+.table-stage > * {
+  width: min(28rem, 100%);
+}
+
+/* the depths as they are listed: the order of the rows is the app's, and the drawing follows it */
+.table-shafts {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.6rem;
+  height: 9rem;
+  border-block-start: 3px solid var(--line);
+}
+
+.table-shafts span {
+  width: 2.25rem;
+  border-radius: 0 0 99px 99px;
+  background: color-mix(in oklab, var(--n1) 30%, transparent);
+  transition: background-color 200ms;
+}
+
+.table-shafts span[data-on] {
+  background: var(--n2);
+}
+
+.table-specimen {
+  width: min(18rem, 100vw - 5rem);
+}
+
+.table-specimen [data-part="table-scroller"] {
+  max-height: 12rem;
+}
+
+.table-specimen [data-part="table-root"] {
+  min-width: 26rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table-shafts span {
+    transition: none;
+  }
+}

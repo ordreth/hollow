@@ -1,0 +1,84 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  /* the label and the value share a line, the track takes the next */
+  [data-part="progress-root"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.375rem 0.75rem;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--ui-text);
+  }
+
+  [data-part="progress-label"],
+  [data-part="progress-value"] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  [data-part="progress-value"] {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-part="progress-track"] {
+    flex: 1 0 100%;
+    /* the width of a bar nobody sized; where the root is wider or narrower, flex-basis above wins */
+    width: 12rem;
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--ui-border);
+  }
+
+  [data-part="progress-indicator"] {
+    border-radius: inherit;
+    background: var(--ui-accent);
+    transition: width var(--ui-duration);
+  }
+
+  /* a piece that keeps crossing; a margin, so that right to left it crosses the other way by itself */
+  [data-part="progress-indicator"][data-indeterminate] {
+    width: 40%;
+    height: 100%;
+    animation: ui-progress-cross 1.4s ease-in-out infinite;
+  }
+
+  @keyframes ui-progress-cross {
+    from {
+      margin-inline-start: -40%;
+    }
+
+    to {
+      margin-inline-start: 100%;
+    }
+  }
+
+  /* backgrounds are replaced there: without these the track and what is filled disappear */
+  @media (forced-colors: active) {
+    [data-part="progress-track"] {
+      background: CanvasText;
+    }
+
+    [data-part="progress-indicator"] {
+      background: Highlight;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="progress-indicator"] {
+      transition: none;
+    }
+
+    /* still, and striped from end to end, so that it does not read as a share that is done */
+    [data-part="progress-indicator"][data-indeterminate] {
+      width: 100%;
+      animation: none;
+      mask-image: repeating-linear-gradient(135deg, currentColor 0 0.25rem, transparent 0 0.5rem);
+    }
+  }
+}

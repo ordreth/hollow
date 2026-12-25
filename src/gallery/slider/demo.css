@@ -1,0 +1,103 @@
+/* What the pages of Slider are laid out with: the component's own looks are its stylesheet. */
+
+.demo > [data-part="slider-root"],
+.demo > div:has(> [data-part="slider-root"] + p),
+.demo > [dir]:has([data-part="slider-root"]) {
+  width: min(18rem, 100vw - 7rem);
+}
+
+/* the site centres what is in a demo's form: ours keeps its own layout, at a width that suits a form */
+.demo form[data-part="form-root"]:has([data-part="slider-root"]) {
+  justify-items: stretch;
+  width: min(20rem, 100vw - 5rem);
+}
+
+.demo form[data-part="form-root"]:has([data-part="slider-root"]) > :is(button, output) {
+  justify-self: center;
+}
+
+.keyboard-specimen .slider-specimen {
+  width: min(18rem, 100vw - 5rem);
+}
+
+.slider-stage {
+  align-content: center;
+  justify-items: center;
+  gap: 2.5rem;
+  padding: 2rem 1.25rem;
+}
+
+.slider-bench {
+  display: grid;
+  justify-items: center;
+  width: min(24rem, 100%);
+  font-size: 1.25rem;
+}
+
+.slider-bench [data-part="slider-root"][data-orientation="horizontal"] {
+  --slider-thumb: 1.75rem;
+  width: 100%;
+}
+
+.slider-echo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: min(24rem, 100%);
+  height: 7rem;
+}
+
+.slider-echo i {
+  flex: 1;
+  height: 12%;
+  border-radius: 99px;
+  background: var(--line);
+  transition:
+    height 320ms cubic-bezier(0.3, 1.7, 0.5, 1),
+    background-color 160ms;
+}
+
+.slider-echo i[data-on] {
+  height: 55%;
+  background: var(--n1);
+}
+
+.slider-echo i[data-on]:nth-child(3n) {
+  height: 85%;
+  background: var(--n2);
+}
+
+.slider-echo i[data-on]:nth-child(5n + 1) {
+  height: 100%;
+  background: var(--n3);
+}
+
+/* with no surface there is nothing to see: the stage draws where the parts are */
+.slider-stage [data-part="slider-control"][data-bare] {
+  display: block;
+  min-width: 2rem;
+  padding: 0.5rem;
+  border: 1px dashed;
+}
+
+.slider-stage [data-part="slider-track"][data-bare] {
+  min-width: 2px;
+  min-height: 2px;
+  background: currentColor;
+}
+
+.slider-stage [data-part="slider-thumb"][data-bare] {
+  width: 1rem;
+  height: 1rem;
+  border: 1px dashed;
+}
+
+.slider-stage [data-part="slider-track"][data-bare][data-orientation="vertical"] {
+  width: 2px;
+  height: 10rem;
+  margin-inline: auto;
+}
+
+.demo > div:has(> [data-part="slider-root"][data-orientation="vertical"]) {
+  padding-block: 1rem;
+}

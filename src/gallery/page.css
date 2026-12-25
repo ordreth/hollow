@@ -1,0 +1,718 @@
+.docs {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 2.5rem;
+  width: min(90rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.docs-page .wrap {
+  width: 100%;
+  max-width: 64rem;
+}
+
+.sidebar {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+  overflow-y: auto;
+  max-height: calc(100svh - 2rem);
+  padding: 1rem 0.25rem 2rem;
+  font-size: 0.9rem;
+}
+
+/* there for the keyboard, shown when it gets there */
+.sidebar .skip:not(:focus-visible) {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.sidebar h2 {
+  margin-block: 1.25rem 0.35rem;
+  padding-inline: 0.65rem;
+  font-size: 0.95rem;
+  font-variation-settings:
+    "wdth" 92,
+    "wght" 700;
+  line-height: 1.4;
+}
+
+.sidebar a {
+  display: block;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-control);
+  color: var(--soft);
+}
+
+.sidebar a:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.sidebar a[aria-current] {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.masthead {
+  padding-block-start: 2.5rem;
+}
+
+.masthead .silhouette {
+  width: 5rem;
+  stroke: var(--primary);
+}
+
+.masthead h1 {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  font-variation-settings:
+    "wdth" 80,
+    "wght" 850;
+  line-height: 1;
+  outline: none;
+}
+
+.masthead p {
+  text-shadow:
+    0 0 1rem var(--bg),
+    0 0 0.4rem var(--bg);
+  margin-block: 0.5rem 1.5rem;
+  color: var(--soft);
+  font-size: 1.2rem;
+}
+
+.masthead .code {
+  max-width: 44rem;
+}
+
+.pager {
+  display: flex;
+  gap: 0.75rem;
+  margin-block-start: 6rem;
+}
+
+.pager a {
+  display: grid;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  font-weight: 600;
+}
+
+.pager a:hover {
+  border-color: var(--primary);
+}
+
+.pager small {
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.pager-next {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.sections {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 40;
+  display: flex;
+  overflow-x: auto;
+  width: fit-content;
+  max-width: 100%;
+  margin-block-start: 2rem;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  background: var(--panel);
+  backdrop-filter: blur(18px) saturate(1.6);
+}
+
+.sections button {
+  position: relative;
+  flex: none;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+}
+
+.sections .current {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+}
+
+.sections span:last-child {
+  position: relative;
+}
+
+.sections button[aria-current] {
+  color: var(--bg);
+}
+
+.sections ~ .section:first-of-type {
+  padding-block-start: 4rem;
+}
+
+.docs-page .section {
+  padding-block-start: 5rem;
+}
+
+.docs-page h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+/* anatomy */
+
+.driver {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.driver > p {
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+.exploder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: 2rem;
+  align-items: center;
+}
+
+.exploder-stage {
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  height: 30rem;
+  cursor: grab;
+  touch-action: pan-y;
+  perspective: 2600px;
+  user-select: none;
+}
+
+.exploder-stage:active {
+  cursor: grabbing;
+}
+
+.exploder-world {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: filter 200ms;
+}
+
+.sheet[data-dim] {
+  filter: opacity(0.12);
+}
+
+.sheet-glass {
+  position: absolute;
+  inset: -1.1rem;
+  border: 1px solid color-mix(in oklab, var(--n1) 55%, transparent);
+  border-radius: 1.25rem;
+  background: color-mix(in oklab, var(--solid) 72%, transparent);
+  box-shadow: 0 1.5rem 3rem rgb(10 0 40 / 0.25);
+}
+
+.sheet-glass b {
+  position: absolute;
+  inset: auto 0 calc(100% + 0.6rem);
+  font: 750 1.6rem var(--display);
+  font-variation-settings: "wdth" 85;
+}
+
+.aria code {
+  position: absolute;
+  left: 0;
+  color: var(--n3);
+  font-size: 0.56rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bones span {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed var(--n2);
+  border-radius: 0.4rem;
+  color: var(--n2);
+  font: 600 0.65rem var(--mono);
+}
+
+.bones span:nth-child(2) {
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0.2rem 0.4rem;
+}
+
+.marks > span {
+  position: absolute;
+  display: block;
+  color: var(--n4);
+  font-size: 1rem;
+  scale: 1.5;
+}
+
+.curve {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  stroke: var(--n4);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.exploder-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.exploder-panel label,
+.range {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+input[type="range"] {
+  accent-color: var(--n1);
+}
+
+.exploder-panel li button {
+  display: grid;
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border-inline-start: 2px solid var(--line);
+  text-align: start;
+  transition:
+    border-color 160ms,
+    background-color 160ms;
+}
+
+.exploder-panel li button:hover,
+.exploder-panel li button[aria-pressed="true"] {
+  border-color: var(--n1);
+  background: var(--panel);
+}
+
+.exploder-panel li button span {
+  color: var(--soft);
+  font-size: 0.85rem;
+}
+
+/* playground */
+
+.playground {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: 1.25rem;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 30rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  background:
+    radial-gradient(color-mix(in oklab, var(--n1) 35%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    var(--panel);
+}
+
+.puck {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  touch-action: none;
+}
+
+.grip {
+  padding: 0.45rem 0.5rem;
+  border-radius: 0.5rem;
+  color: var(--soft);
+  cursor: grab;
+  font-size: 1.15rem;
+}
+
+.stage-hint {
+  position: absolute;
+  inset: 0.9rem 1rem auto;
+  color: var(--soft);
+  font-size: 0.9rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.console {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.console [data-part="select-trigger"] {
+  width: 100%;
+}
+
+.console legend,
+.tokens legend {
+  margin-block-end: 0.5rem;
+  font-weight: 600;
+}
+
+.console fieldset {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: relative;
+  appearance: none;
+  width: 2.4rem;
+  height: 1.35rem;
+  border-radius: 99px;
+  background: var(--line);
+  cursor: pointer;
+  transition: background-color 180ms;
+}
+
+.toggle input::after {
+  content: "";
+  position: absolute;
+  inset: 0.175rem auto auto 0.175rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--solid);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  transition: translate 220ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.toggle input:checked {
+  background: var(--n1);
+}
+
+.toggle input:checked::after {
+  translate: 1.05rem 0;
+}
+
+.playground > .code {
+  grid-column: 1 / -1;
+}
+
+/* examples */
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.example-wide {
+  grid-column: 1 / -1;
+}
+
+.example article {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  background: var(--panel);
+}
+
+.example p,
+.part > p {
+  margin-block-start: 0.35rem;
+  color: var(--soft);
+}
+
+.demo {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: 10rem;
+  margin-block: 1.25rem;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+.demo form {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+}
+
+.demo form button[type="submit"] {
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.show-code {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.drawer {
+  overflow: hidden;
+}
+
+.drawer .code {
+  margin-block-start: 1rem;
+}
+
+/* keyboard */
+
+.keyboard {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 2rem;
+  margin-block-start: 2.5rem;
+}
+
+.keyboard-specimen {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.25rem;
+  min-height: 16rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  background: var(--panel);
+}
+
+.keyboard-specimen p {
+  margin-block-start: 0.75rem;
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+th {
+  color: var(--soft);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.keyboard tr {
+  transition: background-color 180ms;
+}
+
+.keyboard tr[data-active] {
+  background: color-mix(in oklab, var(--n1) 14%, transparent);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 2.2rem;
+  margin-inline-end: 0.35rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--line);
+  border-block-end-width: 4px;
+  border-radius: 0.5rem;
+  background: var(--solid);
+  font-size: 0.8rem;
+  text-align: center;
+  transition:
+    translate 80ms,
+    border-block-end-width 80ms;
+}
+
+tr[data-active] kbd {
+  border-color: var(--n1);
+  border-block-end-width: 1px;
+  translate: 0 3px;
+}
+
+/* api and styling */
+
+.part {
+  display: block;
+  padding-block: 2rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.part h3 {
+  font-family: var(--mono);
+  font-size: 1.1rem;
+}
+
+.part table {
+  margin-block-start: 1rem;
+  font-size: 0.92rem;
+}
+
+td code {
+  font-size: 0.8rem;
+}
+
+td:first-child code {
+  color: var(--n1);
+}
+
+.tokens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  margin-block-end: 3rem;
+}
+
+.tokens .code {
+  grid-column: 1 / -1;
+}
+
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 1rem 0.6rem 0;
+  cursor: pointer;
+}
+
+.swatch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.swatch span {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  transition: scale 200ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.swatch input:checked + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  scale: 1.1;
+}
+
+.swatch input:focus-visible + span {
+  outline: 3px solid var(--n1);
+}
+
+.attributes {
+  margin-block-end: 1rem;
+}
+
+/* beside the sidebar there is less room for the sheets */
+@media (min-width: 68rem) and (max-width: 90rem) {
+  .docs-page .exploder-world {
+    scale: 0.76;
+  }
+}
+
+@media (max-width: 68rem) {
+  .docs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 62rem) {
+  .exploder,
+  .playground,
+  .keyboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .examples,
+  .tokens {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exploder-stage {
+    height: 24rem;
+  }
+
+  .exploder-world {
+    scale: 0.72;
+  }
+
+  .part table,
+  .part tbody,
+  .part tr,
+  .part td {
+    display: block;
+  }
+
+  .part thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .part td {
+    padding-block: 0.15rem;
+    border: 0;
+  }
+
+  .part tr {
+    padding-block: 0.6rem;
+    border-block-end: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 34rem) {
+  .exploder-stage {
+    height: 18rem;
+  }
+
+  .exploder-world {
+    scale: 0.42;
+  }
+
+  .attributes td {
+    display: block;
+  }
+}

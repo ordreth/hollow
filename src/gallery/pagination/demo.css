@@ -1,0 +1,204 @@
+/* What the pages of Pagination are laid out with: the component's own looks are its stylesheet. Every selector starts
+   with a name of this page, since the styles of all pages load together. */
+
+/* a demo sizes its column to the content, which would keep a list from wrapping in a narrow one */
+.demo:has([data-part="pagination-root"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pagination-book,
+.pagination-seeds,
+.pagination-reel,
+.pagination-ends,
+.pagination-keys {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 1.25rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.25rem 0.5rem;
+}
+
+.pagination-book blockquote {
+  display: grid;
+  align-content: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: min(22rem, 100%);
+  min-height: 11rem;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem 1.25rem 1.25rem 0.25rem;
+  background: linear-gradient(100deg, color-mix(in oklab, var(--n1) 14%, var(--solid)), var(--solid) 18%);
+  animation: pagination-turn 360ms ease-out;
+}
+
+.pagination-book blockquote p {
+  font: 600 1.15rem / 1.4 var(--display);
+}
+
+.pagination-book blockquote cite {
+  color: var(--soft);
+  font-size: 0.85rem;
+}
+
+.pagination-seeds > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr));
+  gap: 0.5rem;
+  width: min(30rem, 100%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: pagination-turn 360ms ease-out;
+}
+
+.pagination-seeds > ul li {
+  padding: 0.8rem 0.5rem;
+  border: 1px dashed color-mix(in oklab, var(--n2) 60%, transparent);
+  border-radius: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pagination-seeds output,
+.pagination-scene output {
+  color: var(--soft);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.pagination-reel output {
+  min-width: 9rem;
+  align-self: center;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.pagination-moon {
+  position: relative;
+  overflow: hidden;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  background: var(--n4);
+}
+
+.pagination-moon span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--solid);
+  transition: translate 300ms ease-out;
+}
+
+.pagination-ends {
+  gap: 2rem;
+}
+
+.pagination-stage {
+  padding: 2rem 0.75rem;
+}
+
+.pagination-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.pagination-numeral {
+  display: grid;
+  overflow: clip;
+  height: 9rem;
+  font: 850 8rem / 9rem var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination-numeral span {
+  grid-area: 1 / 1;
+  background: var(--beam);
+  background-clip: text;
+  color: transparent;
+}
+
+/* a mark for every page: the ones the list shows stand taller */
+.pagination-map {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1px;
+  width: min(30rem, 100%);
+  height: 1.5rem;
+}
+
+.pagination-map i {
+  flex: 1;
+  max-width: 0.5rem;
+  height: 0.35rem;
+  border-radius: 99px;
+  background: var(--line);
+  transition:
+    height 200ms,
+    background-color 200ms;
+}
+
+.pagination-map i[data-shown] {
+  height: 0.9rem;
+  background: var(--n2);
+}
+
+.pagination-map i[data-current] {
+  height: 1.5rem;
+  background: var(--n1);
+}
+
+/* the panel beside the anatomy dresses every button in a list as one of its layers: these are not */
+.exploder-panel .pagination-driver [data-part="pagination-item"] button {
+  all: revert-layer;
+}
+
+/* and it is narrow: nine controls in a row need to be small */
+.pagination-driver [data-part="pagination-root"] {
+  --pagination-size: 1.6rem;
+}
+
+.pagination-driver [data-part="pagination-list"] {
+  gap: 0.1rem;
+}
+
+.pagination-driver [data-part="pagination-button"] {
+  padding-inline: 0.125rem;
+}
+
+/* the signs inside a bare control lose their looks with it */
+.pagination-scene [data-bare] > [data-part] {
+  all: revert;
+}
+
+/* with the surface off a list has no looks at all: this shows where it is */
+.pagination-scene [data-part="pagination-root"][data-bare] {
+  outline: 1px dashed;
+}
+
+@keyframes pagination-turn {
+  from {
+    opacity: 0;
+    translate: 0 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagination-book blockquote,
+  .pagination-seeds > ul {
+    animation: none;
+  }
+
+  .pagination-moon span,
+  .pagination-map i {
+    transition: none;
+  }
+}

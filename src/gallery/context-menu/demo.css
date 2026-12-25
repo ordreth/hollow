@@ -1,0 +1,168 @@
+/* What the pages of ContextMenu are laid out with: the component's own looks are its stylesheet. Every selector
+   starts with a name of this page, or asks for a context menu, since the styles of all pages load together. */
+
+/* a demo sizes its column to the content, which would let these spill out of a narrow one */
+.demo:has([data-part="context-menu-trigger"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bench,
+.shed {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bench {
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 19rem;
+  max-width: 100%;
+  padding: 1rem;
+}
+
+.shed {
+  padding: 1rem;
+}
+
+.bench output {
+  min-height: 1.5em;
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+/* the areas that have a menu */
+[data-part="context-menu-trigger"]:is(.plot, .bed, .packet) {
+  border: 2px dashed color-mix(in oklab, var(--n2) 70%, var(--ink));
+  border-radius: 1.25rem;
+  background: var(--solid);
+  font-weight: 600;
+  cursor: context-menu;
+  transition:
+    border-color 160ms,
+    background-color 160ms;
+}
+
+[data-part="context-menu-trigger"]:is(.plot, .bed, .packet):is(:hover, [data-popup-open]) {
+  border-style: solid;
+  background: color-mix(in oklab, var(--n2) 14%, var(--solid));
+}
+
+.plot {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 17rem;
+  max-width: 100%;
+  min-height: 9rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.plot b {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+[data-part="context-menu-popup"] .danger {
+  color: var(--ui-danger);
+}
+
+[data-part="context-menu-popup"] .danger[data-highlighted] {
+  background: var(--ui-danger);
+  color: var(--ui-surface);
+}
+
+/* a list too long for its menu */
+[data-part="context-menu-popup"].short {
+  max-height: min(14rem, var(--available-height));
+}
+
+/* a bed to draw on */
+.bed {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 24rem;
+  max-width: 100%;
+  padding: 0.75rem;
+}
+
+.bed svg {
+  width: 100%;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bed .soil {
+  fill: color-mix(in oklab, var(--n3) 18%, transparent);
+  stroke: var(--n3);
+  transition: fill 400ms;
+}
+
+.bed[data-season="Summer"] .soil {
+  fill: color-mix(in oklab, var(--n4) 28%, transparent);
+}
+
+.bed[data-season="Autumn"] .soil {
+  fill: color-mix(in oklab, var(--n1) 24%, transparent);
+}
+
+.bed .plant {
+  stroke: var(--ink);
+}
+
+.bed .stake {
+  stroke: var(--n1);
+}
+
+.bed .path {
+  stroke: var(--n2);
+  stroke-width: 9;
+  stroke-dasharray: 2 18;
+}
+
+.drawer-of-seeds {
+  box-sizing: border-box;
+  width: 18rem;
+  max-width: 100%;
+  padding: 1rem;
+}
+
+.drawer-of-seeds ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.packet {
+  padding: 0.6rem 1rem;
+}
+
+.context-menu-stage {
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+/* on the playground the surface is off the area too */
+.context-menu-stage [data-part="context-menu-trigger"][data-bare] {
+  display: block;
+  border: 1px dashed;
+  padding: 2rem 1rem;
+}
+
+/* the area as the anatomy draws it */
+.context-menu-bed {
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem;
+  border: 2px dashed var(--ui-border);
+  border-radius: 1.25rem;
+  font-weight: 600;
+}

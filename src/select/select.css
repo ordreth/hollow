@@ -1,0 +1,121 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  [data-part="select-label"] {
+    display: block;
+    margin-block-end: 0.25rem;
+    color: var(--ui-text);
+  }
+
+  [data-part="select-trigger"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 12rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font: inherit;
+    text-align: start;
+  }
+
+  [data-part="select-trigger"]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  [data-part="select-trigger"][data-invalid] {
+    border-color: var(--ui-danger);
+  }
+
+  [data-part="select-trigger"][data-disabled] {
+    opacity: 0.5;
+  }
+
+  [data-part="select-positioner"] {
+    z-index: var(--ui-layer);
+    outline: none;
+  }
+
+  [data-part="select-popup"] {
+    box-sizing: border-box;
+    min-width: var(--anchor-width);
+    max-width: var(--available-width);
+    padding: 0.25rem;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    box-shadow: var(--ui-shadow);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--ui-duration),
+      transform var(--ui-duration);
+  }
+
+  [data-part="select-popup"][data-starting-style],
+  [data-part="select-popup"][data-ending-style] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  [data-part="select-popup"][data-motion] {
+    transition: none;
+  }
+
+  [data-part="select-list"] {
+    max-height: min(20rem, var(--available-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  [data-part="select-item"] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: calc(var(--ui-radius) - 0.25rem);
+    outline: none;
+    cursor: default;
+    user-select: none;
+  }
+
+  [data-part="select-item"][data-highlighted] {
+    background: var(--ui-accent);
+    color: var(--ui-surface);
+  }
+
+  [data-part="select-item"][data-selected] {
+    font-weight: 600;
+  }
+
+  [data-part="select-item"][data-disabled] {
+    opacity: 0.5;
+  }
+
+  [data-part="select-group-label"] {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+
+  [data-part="select-separator"] {
+    height: 1px;
+    margin: 0.25rem -0.25rem;
+    background: var(--ui-border);
+  }
+
+  [data-part="select-indicator"] {
+    margin-inline-start: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="select-popup"] {
+      transition: none;
+    }
+  }
+}

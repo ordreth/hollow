@@ -1,0 +1,101 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  /* A column, so that a root with only a max-height still has a viewport that shrinks and scrolls. */
+  [data-part="scroll-area-root"] {
+    --scroll-area-bar: 0.625rem;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  /* The native scrollbars go, also where the policy refuses the element Base UI adds to hide them. */
+  [data-part="scroll-area-viewport"] {
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    min-height: 0;
+    border-radius: inherit;
+    scrollbar-width: none;
+  }
+
+  [data-part="scroll-area-viewport"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* inside, so that a parent that clips does not cut it off */
+  [data-part="scroll-area-viewport"]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: -2px;
+  }
+
+  /* WebKit would restyle everything inside on each scroll; the other half of the element the policy may refuse */
+  @supports (-webkit-backdrop-filter: none) {
+    [data-part="scroll-area-content"] {
+      --scroll-area-overflow-x-start: initial;
+      --scroll-area-overflow-x-end: initial;
+      --scroll-area-overflow-y-start: initial;
+      --scroll-area-overflow-y-end: initial;
+    }
+  }
+
+  /* The viewport makes room for a bar, so that nothing is ever under one: only on the side that overflows. */
+  [data-part="scroll-area-root"][data-has-overflow-y]:has(
+      > [data-part="scroll-area-scrollbar"][data-orientation="vertical"]
+    )
+    > [data-part="scroll-area-viewport"] {
+    margin-inline-end: var(--scroll-area-bar);
+  }
+
+  [data-part="scroll-area-root"][data-has-overflow-x]:has(
+      > [data-part="scroll-area-scrollbar"][data-orientation="horizontal"]
+    )
+    > [data-part="scroll-area-viewport"] {
+    margin-bottom: var(--scroll-area-bar);
+  }
+
+  [data-part="scroll-area-scrollbar"] {
+    display: flex;
+    box-sizing: border-box;
+    width: var(--scroll-area-bar);
+    padding: 1px;
+  }
+
+  [data-part="scroll-area-scrollbar"][data-orientation="horizontal"] {
+    flex-direction: column;
+    width: auto;
+    height: var(--scroll-area-bar);
+  }
+
+  /* mixed from the text color, so it shows on a light surface and on a dark one */
+  [data-part="scroll-area-thumb"] {
+    width: 100%;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--ui-text) 55%, transparent);
+    transition: background-color var(--ui-duration);
+  }
+
+  [data-part="scroll-area-thumb"][data-orientation="horizontal"] {
+    width: auto;
+    height: 100%;
+  }
+
+  [data-part="scroll-area-scrollbar"]:is([data-hovering], [data-scrolling]) > [data-part="scroll-area-thumb"] {
+    background: color-mix(in srgb, var(--ui-text) 75%, transparent);
+  }
+
+  /* backgrounds are dropped there, and the native scrollbars are hidden */
+  @media (forced-colors: active) {
+    [data-part="scroll-area-thumb"] {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="scroll-area-thumb"] {
+      transition: none;
+    }
+  }
+}

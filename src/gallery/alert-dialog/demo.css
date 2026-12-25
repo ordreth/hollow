@@ -1,0 +1,80 @@
+/* the site's h2 is a headline, and the title of a question is not one */
+[data-part="alert-dialog-title"]:not([data-bare]) {
+  font-size: 1.5rem;
+  font-variation-settings:
+    "wdth" 92,
+    "wght" 700;
+  line-height: 1.2;
+}
+
+.alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+
+.alert-yes {
+  border-color: transparent;
+  background: var(--ui-accent);
+  color: var(--ui-surface);
+}
+
+.alert-danger {
+  border-color: transparent;
+  background: var(--ui-danger);
+  color: var(--ui-surface);
+}
+
+/* the panel beside the planes */
+.alert-field {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+}
+
+/* the playground: what is at stake, and a tape of what happened */
+
+.alert-stage {
+  align-content: center;
+  gap: 1.5rem;
+  padding: 3.5rem 1.25rem 1.25rem;
+}
+
+.alert-hoard {
+  display: grid;
+  grid-template-columns: repeat(4, 3.5rem);
+  gap: 0.6rem;
+}
+
+.alert-hoard i {
+  height: 3.5rem;
+  border-radius: 0.8rem;
+  background: var(--beam);
+  opacity: 0.55;
+}
+
+.alert-tape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  width: 100%;
+}
+
+.alert-tape li {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--solid);
+  font: 600 0.75rem var(--mono);
+}
+
+.alert-tape li:last-child {
+  border-color: var(--n1);
+  color: var(--n1);
+}

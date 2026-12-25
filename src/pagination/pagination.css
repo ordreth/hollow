@@ -1,0 +1,118 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  [data-part="pagination-root"] {
+    --pagination-size: 2.25rem;
+    max-width: 100%;
+    color: var(--ui-text);
+  }
+
+  /* wraps where a screen is too narrow for one row */
+  [data-part="pagination-list"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-part="pagination-item"] {
+    display: flex;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  [data-part="pagination-link"],
+  [data-part="pagination-button"],
+  [data-part="pagination-ellipsis"] {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--pagination-size);
+    min-height: var(--pagination-size);
+  }
+
+  [data-part="pagination-link"],
+  [data-part="pagination-button"] {
+    gap: 0.25rem;
+    max-width: 100%;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid transparent;
+    border-radius: var(--ui-radius);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    /* a word longer than a narrow screen breaks, instead of widening the page */
+    overflow-wrap: anywhere;
+  }
+
+  [data-part="pagination-link"][data-current],
+  [data-part="pagination-button"][data-current] {
+    background-color: var(--ui-accent);
+    color: var(--ui-surface);
+  }
+
+  [data-part="pagination-leading"],
+  [data-part="pagination-icon"] {
+    display: inline-flex;
+    flex: none;
+  }
+
+  /* back points the other way where text does. Not :dir(rtl): the build of an app may rewrite it into a list of
+     languages, which a page that only says dir="rtl" does not match */
+  [dir="rtl"] [data-part="pagination-leading"],
+  [dir="rtl"] [data-part="pagination-icon"] {
+    scale: -1 1;
+  }
+
+  [data-part="pagination-link"]:focus-visible,
+  [data-part="pagination-button"]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  /* :disabled as well, for a button inside a disabled fieldset */
+  [data-part="pagination-link"][data-disabled],
+  [data-part="pagination-button"]:is([data-disabled], :disabled) {
+    opacity: 0.5;
+  }
+
+  /* a tint of the text over whatever the background is */
+  @media (hover: hover) {
+    [data-part="pagination-link"]:hover:not([data-disabled]),
+    [data-part="pagination-button"]:hover:not([data-disabled], :disabled) {
+      background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent) 0 0);
+    }
+  }
+
+  [data-part="pagination-link"]:active:not([data-disabled]),
+  [data-part="pagination-button"]:active:not([data-disabled], :disabled) {
+    background-image: linear-gradient(color-mix(in srgb, currentColor 16%, transparent) 0 0);
+  }
+
+  /* a finger needs more than a pointer */
+  @media (any-pointer: coarse) {
+    [data-part="pagination-root"] {
+      --pagination-size: 2.75rem;
+    }
+  }
+
+  /* forced colours paint over the accent: the current page takes the system's colours for a selection */
+  @media (forced-colors: active) {
+    [data-part="pagination-link"][data-current],
+    [data-part="pagination-button"][data-current] {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+}

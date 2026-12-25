@@ -1,0 +1,143 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  /* a long press asks for the menu, so on a touch screen it must not select the words under the finger first; no
+     specificity, since an area with text worth copying can take it back */
+  @media (pointer: coarse) {
+    :where([data-part="context-menu-trigger"]) {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+  }
+
+  [data-part="context-menu-trigger"]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  [data-part="context-menu-positioner"] {
+    z-index: var(--ui-layer);
+    outline: none;
+  }
+
+  [data-part="context-menu-popup"] {
+    box-sizing: border-box;
+    /* the pointer has no width to match, and a narrow screen may have less than the usual one */
+    min-width: min(10rem, var(--available-width));
+    max-width: var(--available-width);
+    max-height: var(--available-height);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.25rem;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    outline: none;
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    box-shadow: var(--ui-shadow);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--ui-duration),
+      transform var(--ui-duration);
+  }
+
+  [data-part="context-menu-popup"][data-starting-style],
+  [data-part="context-menu-popup"][data-ending-style] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  [data-part="context-menu-popup"][data-instant],
+  [data-part="context-menu-popup"][data-motion] {
+    transition: none;
+  }
+
+  :is(
+    [data-part="context-menu-item"],
+    [data-part="context-menu-link-item"],
+    [data-part="context-menu-checkbox-item"],
+    [data-part="context-menu-radio-item"],
+    [data-part="context-menu-submenu-trigger"]
+  ) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: calc(var(--ui-radius) - 0.25rem);
+    outline: none;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: default;
+    user-select: none;
+  }
+
+  [data-part="context-menu-link-item"] {
+    cursor: pointer;
+  }
+
+  :is(
+    [data-part="context-menu-item"],
+    [data-part="context-menu-link-item"],
+    [data-part="context-menu-checkbox-item"],
+    [data-part="context-menu-radio-item"],
+    [data-part="context-menu-submenu-trigger"]
+  )[data-highlighted] {
+    background: var(--ui-accent);
+    color: var(--ui-surface);
+  }
+
+  /* still marked while its submenu has the focus */
+  [data-part="context-menu-submenu-trigger"][data-popup-open]:not([data-highlighted]) {
+    background: color-mix(in srgb, var(--ui-accent) 16%, transparent);
+  }
+
+  /* said without an indicator too */
+  :is([data-part="context-menu-checkbox-item"], [data-part="context-menu-radio-item"])[data-checked] {
+    font-weight: 600;
+  }
+
+  :is(
+    [data-part="context-menu-item"],
+    [data-part="context-menu-checkbox-item"],
+    [data-part="context-menu-radio-item"],
+    [data-part="context-menu-submenu-trigger"]
+  )[data-disabled] {
+    opacity: 0.5;
+  }
+
+  [data-part="context-menu-leading"] {
+    display: inline-flex;
+  }
+
+  [data-part="context-menu-indicator"],
+  [data-part="context-menu-submenu-trigger"] > [data-part="context-menu-icon"] {
+    display: inline-flex;
+    margin-inline-start: auto;
+    padding-inline-start: 0.5rem;
+  }
+
+  /* not :dir(rtl): the build of an app may rewrite it into a list of languages, which dir="rtl" does not match */
+  [dir="rtl"] [data-part="context-menu-submenu-trigger"] > [data-part="context-menu-icon"] {
+    scale: -1 1;
+  }
+
+  [data-part="context-menu-group-label"] {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+
+  [data-part="context-menu-separator"] {
+    height: 1px;
+    margin: 0.25rem -0.25rem;
+    background: var(--ui-border);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="context-menu-popup"] {
+      transition: none;
+    }
+  }
+}

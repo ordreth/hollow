@@ -1,0 +1,92 @@
+/* What the examples of PreviewCard are laid out with: the component's own looks are its stylesheet. */
+
+.card-passage {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* the site's links are bare: these have to look like the links they are */
+a[data-part="preview-card-trigger"]:not([data-bare]),
+span[data-part="preview-card-trigger"] {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--n1);
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.2em;
+}
+
+a[data-part="preview-card-trigger"][data-popup-open]:not([data-bare]) {
+  border-radius: 0.25rem;
+  background: color-mix(in oklab, var(--n1) 18%, transparent);
+}
+
+/* a finger gets a whole row */
+.card-shelf,
+.card-paces {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-shelf a,
+.card-paces a {
+  display: inline-block;
+  padding-block: 0.6rem;
+}
+
+/* the site's h2 is a headline, and a card's heading is not one */
+.card-look strong {
+  display: block;
+  font-size: 1.2rem;
+  font-variation-settings:
+    "wdth" 92,
+    "wght" 700;
+  line-height: 1.25;
+}
+
+.card-look p {
+  margin: 0.25rem 0 0;
+}
+
+.card-look small {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--soft);
+}
+
+/* pictures are drawn, not fetched */
+.card-look .card-sea {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.75rem;
+  border-radius: calc(var(--ui-radius) - 0.125rem);
+}
+
+.card-why {
+  display: block;
+  margin-top: 0.75rem;
+  min-height: 1.5em;
+}
+
+/* the anatomy's link, and room kept for its card so that nothing jumps when it opens */
+.card-slot {
+  min-height: 8rem;
+  color: var(--soft);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* in the page it takes the page's own layers, under the sticky menu */
+.card-slot [data-part="preview-card-positioner"] {
+  z-index: auto;
+}
+
+/* the panel beside the planes is tall: the stage stays at the top of it */
+.exploder:has(.card-driver) {
+  align-items: start;
+}

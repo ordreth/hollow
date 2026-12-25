@@ -1,0 +1,110 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  [data-part="accordion-root"] {
+    box-sizing: border-box;
+    /* as wide as its place, open or shut */
+    width: 100%;
+    /* clip, not hidden: nothing in here scrolls */
+    overflow: clip;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    text-align: start;
+  }
+
+  [data-part="accordion-item"] + [data-part="accordion-item"] {
+    border-block-start: 1px solid var(--ui-border);
+  }
+
+  [data-part="accordion-header"] {
+    margin: 0;
+    font: inherit;
+  }
+
+  [data-part="accordion-trigger"] {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 1rem;
+    border: 0;
+    border-radius: var(--ui-radius);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  /* inside the edge: the root would cut a ring drawn around it */
+  [data-part="accordion-trigger"]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: -2px;
+  }
+
+  [data-part="accordion-trigger"][data-disabled] {
+    opacity: 0.5;
+  }
+
+  [data-part="accordion-icon"] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    margin-inline-start: auto;
+    transition: rotate var(--ui-duration);
+  }
+
+  /* borders, not backgrounds: forced colours keep them */
+  [data-part="accordion-icon"]:empty::before {
+    content: "";
+    width: 0.45em;
+    height: 0.45em;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    translate: 0 -15%;
+    rotate: 45deg;
+  }
+
+  /* a child, so that an open accordion does not turn the chevrons of one inside it */
+  [data-panel-open] > [data-part="accordion-icon"] {
+    rotate: 180deg;
+  }
+
+  /* Base UI measures the height; it is auto once open, so the content may grow. */
+  [data-part="accordion-panel"] {
+    height: var(--accordion-panel-height);
+    overflow: hidden;
+    transition: height var(--ui-duration) ease-out;
+  }
+
+  [data-part="accordion-panel"]:is([data-starting-style], [data-ending-style]) {
+    height: 0;
+  }
+
+  [data-part="accordion-body"] {
+    padding: 0.25rem 1rem 1rem;
+  }
+
+  @media (hover: hover) {
+    [data-part="accordion-trigger"]:hover:not([data-disabled]) {
+      background: color-mix(in srgb, var(--ui-text) 6%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="accordion-panel"],
+    [data-part="accordion-icon"] {
+      transition: none;
+    }
+  }
+}

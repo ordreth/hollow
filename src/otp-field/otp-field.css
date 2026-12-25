@@ -1,0 +1,77 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  [data-part="otp-field-root"] {
+    /* darker than --ui-border: the edge is what says where to type */
+    --otp-field-edge: color-mix(in srgb, var(--ui-text) 50%, var(--ui-surface));
+    display: flex;
+    align-items: center;
+    /* narrower on a narrow screen, so that the boxes keep the room */
+    gap: min(0.5rem, 1.5vw);
+    min-width: 0;
+    max-width: 100%;
+    color: var(--ui-text);
+  }
+
+  /* all of them shrink together when they do not fit in a line */
+  [data-part="otp-field-input"] {
+    box-sizing: border-box;
+    flex: 0 1 2.75rem;
+    width: 2.75rem;
+    min-width: 0;
+    height: 3rem;
+    padding: 0;
+    border: 1px solid var(--otp-field-edge);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font: inherit;
+    /* a smaller text field makes a phone zoom into it */
+    font-size: max(1.25em, 16px);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    transition:
+      border-color var(--ui-duration),
+      background-color var(--ui-duration);
+  }
+
+  [data-part="otp-field-input"][data-filled] {
+    border-color: var(--ui-text);
+  }
+
+  [data-part="otp-field-input"][data-complete] {
+    border-color: var(--ui-accent);
+    background: color-mix(in srgb, var(--ui-accent) 8%, var(--ui-surface));
+  }
+
+  [data-part="otp-field-input"][data-invalid] {
+    border-color: var(--ui-danger);
+  }
+
+  [data-part="otp-field-input"]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  [data-part="otp-field-input"]:disabled {
+    opacity: 0.5;
+  }
+
+  /* a dash, drawn as a border: forced colours keep it */
+  [data-part="otp-field-separator"] {
+    flex: none;
+    color: var(--otp-field-edge);
+  }
+
+  [data-part="otp-field-separator"]:empty {
+    width: 0.625rem;
+    border-block-start: 2px solid;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="otp-field-input"] {
+      transition: none;
+    }
+  }
+}

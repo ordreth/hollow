@@ -1,0 +1,104 @@
+/* all docs load together: only what carries a tabs class is dressed here */
+/* a column of its own width, or it is only as wide as the panel's text, or wider than a phone */
+.demo:has(> .tabs-demo) {
+  grid-template-columns: minmax(0, 26rem);
+}
+
+.demo > .tabs-demo {
+  justify-self: stretch;
+  min-width: 0;
+  margin: 1rem;
+}
+
+.demo-row > .tabs-demo {
+  flex: 0 1 22rem;
+  margin: 0;
+}
+
+.tabs-next {
+  margin-inline: 0.75rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.tabs-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.tabs-field :is(input, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 60%, var(--ui-text));
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+
+.tabs-scene {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 34rem;
+  padding: 1.5rem 1rem;
+}
+
+/* rock, with a chamber at each depth */
+.tabs-rock {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.5rem;
+  height: 11rem;
+  padding: 0 0.75rem;
+  border-radius: 1.25rem;
+  /* dark in both schemes: it is inside the rock */
+  background: linear-gradient(color-mix(in oklab, var(--n1) 45%, #120a24), #120a24);
+}
+
+.tabs-rock span {
+  position: relative;
+  height: 2rem;
+  border-radius: 50% 50% 40% 45%;
+  background: rgb(255 255 255 / 0.14);
+  transition:
+    background-color 300ms,
+    box-shadow 300ms;
+}
+
+.tabs-rock span[data-lit] {
+  background: var(--n4);
+  box-shadow: 0 0 2rem 0.35rem color-mix(in oklab, var(--n4) 60%, transparent);
+}
+
+.tabs-depth {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 9vw, 4rem);
+  line-height: 1.1;
+}
+
+/* the anatomy's surface plane: three tabs of the same width, and no scrolling */
+.tabs-plane {
+  white-space: nowrap;
+}
+
+.tabs-plane [data-part="tabs-list"] {
+  gap: 0;
+  overflow: visible;
+}
+
+.tabs-plane [data-tabs-tab] {
+  width: 88px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs-rock span {
+    transition: none;
+  }
+}

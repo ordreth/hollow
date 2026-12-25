@@ -1,0 +1,115 @@
+.demo > [data-part="field-root"]:has([data-radio-group]) {
+  min-width: 14rem;
+}
+
+.demo > [data-part="field-root"] > [data-radio-group] ~ output {
+  color: var(--soft);
+}
+
+.demo > :not(form):has([data-radio-group]) {
+  padding-block: 1rem;
+}
+
+/* the panel beside the anatomy stacks its labels, and a choice is a row */
+.exploder-panel [data-radio-group] [data-part="field-label"] {
+  display: flex;
+  font-weight: 400;
+}
+
+.radio-stage {
+  padding: 1.5rem 1rem;
+}
+
+.radio-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 5vw, 3rem);
+  width: 100%;
+}
+
+.radio-card {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+[data-radio-group].radio-row {
+  flex-direction: row;
+  gap: 0.75rem 1rem;
+  max-width: 22rem;
+}
+
+.radio-card button[type="submit"] {
+  padding: 0.45rem 1.1rem;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+/* with the surface off a radio is an empty span: the stage draws where it is */
+.radio-card [data-radio][data-bare] {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-inline-end: 0.4em;
+  border: 1px dashed;
+}
+
+.radio-card [data-radio][data-bare][data-checked] {
+  border-style: solid;
+  border-width: 3px;
+}
+
+/* a shaft, and the rope that reaches as far down it as was chosen */
+.radio-shaft {
+  position: relative;
+  flex: none;
+  width: clamp(3rem, 14vw, 7rem);
+  height: 20rem;
+  border-radius: 1rem 1rem 40% 45%;
+  background: linear-gradient(color-mix(in oklab, var(--n1) 30%, var(--ink)), var(--ink));
+}
+
+.radio-shaft span {
+  position: absolute;
+  inset: 0 auto auto calc(50% - 2px);
+  width: 4px;
+  border-radius: 99px;
+  background: var(--n4);
+  opacity: 0;
+  transition: height 700ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.radio-shaft span[data-tied] {
+  opacity: 1;
+}
+
+.radio-shaft span::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% - 0.4rem) auto auto -0.3rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--n4);
+}
+
+/* the anatomy's surface plane */
+.radio-plane-row {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ui-text);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radio-shaft span {
+    transition: none;
+  }
+}

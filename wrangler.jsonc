@@ -1,0 +1,10 @@
+{
+  // The gallery at ordreth.com/hollow: a Cloudflare Worker that only serves the files `pnpm build:web` writes.
+  // `name` must be the name of the Worker in the Cloudflare dashboard.
+  "name": "hollow",
+  "compatibility_date": "2026-12-01",
+  // Requires Wrangler 4.148 or later, for `base_path`.
+  "assets": { "directory": "./dist-web", "base_path": "/hollow" },
+  // one pattern, so that /hollow and /hollow?query reach it too
+  "routes": [{ "pattern": "ordreth.com/hollow*", "zone_name": "ordreth.com" }]
+}

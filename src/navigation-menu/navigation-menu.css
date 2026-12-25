@@ -1,0 +1,256 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  [data-part="navigation-menu-root"] {
+    min-width: 0;
+  }
+
+  [data-part="navigation-menu-list"] {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-part="navigation-menu-root"][data-orientation="vertical"] > [data-part="navigation-menu-list"] {
+    flex-direction: column;
+  }
+
+  :where([data-part="navigation-menu-trigger"], [data-part="navigation-menu-link"]) {
+    box-sizing: border-box;
+    border: 0;
+    border-radius: calc(var(--ui-radius) - 0.125rem);
+    background: none;
+    color: var(--ui-text);
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  [data-part="navigation-menu-trigger"],
+  [data-part="navigation-menu-item"] > [data-part="navigation-menu-link"] {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.25rem;
+    padding: 0.375rem 0.75rem;
+  }
+
+  :is([data-part="navigation-menu-trigger"], [data-part="navigation-menu-link"]):hover,
+  [data-part="navigation-menu-trigger"][data-popup-open] {
+    background: color-mix(in srgb, var(--ui-text) 8%, transparent);
+  }
+
+  :is([data-part="navigation-menu-trigger"], [data-part="navigation-menu-link"]):focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: -2px;
+  }
+
+  [data-part="navigation-menu-trigger"][data-disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  /* the page one is on: a line as well as a color */
+  [data-part="navigation-menu-link"][data-active] {
+    color: var(--ui-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  [data-part="navigation-menu-icon"] {
+    display: inline-flex;
+    transition: rotate var(--ui-duration);
+  }
+
+  [data-part="navigation-menu-icon"][data-popup-open] {
+    rotate: 180deg;
+  }
+
+  /* a panel may also hold links of its own list, each a block */
+  [data-part="navigation-menu-content"] [data-part="navigation-menu-link"] {
+    display: block;
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* before the positioner and on its layer, so the popup lies on it */
+  [data-part="navigation-menu-backdrop"] {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ui-layer);
+    background: var(--ui-backdrop);
+    transition: opacity var(--ui-duration);
+  }
+
+  [data-part="navigation-menu-backdrop"]:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+  }
+
+  /* Its size is the one Base UI measured, so that it glides from one trigger to the next. Not a min() with
+     --available-width: to measure, Base UI says it is max-content, which min() cannot take. */
+  [data-part="navigation-menu-positioner"] {
+    box-sizing: border-box;
+    width: var(--positioner-width);
+    max-width: var(--available-width);
+    height: var(--positioner-height);
+    z-index: var(--ui-layer);
+    transition:
+      top var(--ui-duration),
+      right var(--ui-duration),
+      bottom var(--ui-duration),
+      left var(--ui-duration);
+  }
+
+  [data-part="navigation-menu-popup"] {
+    position: relative;
+    box-sizing: border-box;
+    width: var(--popup-width, auto);
+    max-width: var(--available-width);
+    height: var(--popup-height, auto);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    outline: none;
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    box-shadow: var(--ui-shadow);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--ui-duration),
+      transform var(--ui-duration),
+      width var(--ui-duration),
+      height var(--ui-duration);
+  }
+
+  [data-part="navigation-menu-popup"]:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  /* a spring animates how it comes and goes, and leaves the change of size to CSS */
+  [data-part="navigation-menu-popup"][data-motion] {
+    transition:
+      width var(--ui-duration),
+      height var(--ui-duration);
+  }
+
+  [data-part="navigation-menu-viewport"] {
+    position: relative;
+    overflow: clip;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+
+  /* as wide as their own words, so that nothing wraps again while the popup resizes around them */
+  [data-part="navigation-menu-content"] {
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100vw - 1rem - 2px);
+    max-height: var(--available-height);
+    padding: 0.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: break-word;
+    transition:
+      opacity var(--ui-duration),
+      translate var(--ui-duration);
+  }
+
+  [data-part="navigation-menu-content"]:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+  }
+
+  [data-part="navigation-menu-content"][data-starting-style][data-activation-direction="right"],
+  [data-part="navigation-menu-content"][data-ending-style][data-activation-direction="left"] {
+    translate: 2rem 0;
+  }
+
+  [data-part="navigation-menu-content"][data-starting-style][data-activation-direction="left"],
+  [data-part="navigation-menu-content"][data-ending-style][data-activation-direction="right"] {
+    translate: -2rem 0;
+  }
+
+  [data-part="navigation-menu-content"][data-starting-style][data-activation-direction="down"],
+  [data-part="navigation-menu-content"][data-ending-style][data-activation-direction="up"] {
+    translate: 0 2rem;
+  }
+
+  [data-part="navigation-menu-content"][data-starting-style][data-activation-direction="up"],
+  [data-part="navigation-menu-content"][data-ending-style][data-activation-direction="down"] {
+    translate: 0 -2rem;
+  }
+
+  [data-part="navigation-menu-positioner"][data-instant] {
+    transition: none;
+  }
+
+  /* a square turned on its corner, half out of the popup, with the border on the two sides that show */
+  [data-part="navigation-menu-arrow"]:empty {
+    box-sizing: border-box;
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 0 solid var(--ui-border);
+    background: var(--ui-surface);
+    rotate: 45deg;
+  }
+
+  [data-part="navigation-menu-arrow"][data-side="top"] {
+    bottom: calc(-0.3125rem - 0.5px);
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+  }
+
+  [data-part="navigation-menu-arrow"][data-side="bottom"] {
+    top: calc(-0.3125rem - 0.5px);
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+
+  [data-part="navigation-menu-arrow"]:is([data-side="left"], [data-side="inline-start"]) {
+    right: calc(-0.3125rem - 0.5px);
+    border-width: 1px 1px 0 0;
+  }
+
+  [data-part="navigation-menu-arrow"]:is([data-side="right"], [data-side="inline-end"]) {
+    left: calc(-0.3125rem - 0.5px);
+    border-width: 0 0 1px 1px;
+  }
+
+  /* right to left the two logical sides trade places. Not :dir(), which builds rewrite to guess from the language */
+  [dir="rtl"] [data-part="navigation-menu-arrow"][data-side="inline-start"] {
+    right: auto;
+    left: calc(-0.3125rem - 0.5px);
+    border-width: 0 0 1px 1px;
+  }
+
+  [dir="rtl"] [data-part="navigation-menu-arrow"][data-side="inline-end"] {
+    right: calc(-0.3125rem - 0.5px);
+    left: auto;
+    border-width: 1px 1px 0 0;
+  }
+
+  /* a finger needs more than a pointer */
+  @media (any-pointer: coarse) {
+    [data-part="navigation-menu-trigger"],
+    [data-part="navigation-menu-item"] > [data-part="navigation-menu-link"],
+    [data-part="navigation-menu-content"] [data-part="navigation-menu-link"] {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="navigation-menu-icon"],
+    [data-part="navigation-menu-backdrop"],
+    [data-part="navigation-menu-positioner"],
+    [data-part="navigation-menu-popup"],
+    [data-part="navigation-menu-popup"][data-motion],
+    [data-part="navigation-menu-content"] {
+      transition: none;
+    }
+  }
+}

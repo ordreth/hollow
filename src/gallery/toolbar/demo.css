@@ -1,0 +1,85 @@
+/* What the pages of Toolbar are laid out with: the component's own looks are its stylesheet. Every selector starts
+   with a name of this page, since the styles of all pages load together. */
+
+/* a demo sizes its column to the content, which would let a bar spill out of a narrow one */
+.demo:has([data-toolbar]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.toolbar-sheet,
+.toolbar-keys {
+  display: grid;
+  /* without it a field's own width would widen the column past a narrow screen */
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 1rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 1rem;
+}
+
+.toolbar-sheet > [data-toolbar],
+.toolbar-keys > [data-toolbar] {
+  justify-content: center;
+}
+
+.toolbar-sheet p {
+  width: min(22rem, 100%);
+  margin: 0;
+}
+
+.toolbar-sheet p[data-style~="bold"] {
+  font-weight: 800;
+}
+
+.toolbar-sheet p[data-style~="italic"] {
+  font-style: italic;
+}
+
+.toolbar-sheet p[data-style~="underline"] {
+  text-decoration: underline;
+}
+
+.toolbar-sheet ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.toolbar-sheet output,
+.toolbar-easel output,
+.toolbar-scene output {
+  min-height: 1.5em;
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+.toolbar-easel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.toolbar-stage {
+  padding: 1.5rem 1rem;
+}
+
+.toolbar-scene {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  max-width: 100%;
+}
+
+.toolbar-scene > [data-toolbar] {
+  justify-content: center;
+}
+
+/* with the surface off a bar has no looks at all: this shows where it is */
+.toolbar-scene [data-toolbar][data-bare] {
+  outline: 1px dashed;
+}

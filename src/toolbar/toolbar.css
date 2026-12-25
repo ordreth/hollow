@@ -1,0 +1,138 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  /* data-toolbar-*, not data-part: a trigger that renders one of these puts its own part there */
+  [data-toolbar] {
+    --toolbar-size: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 0.25rem;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.25rem;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+  }
+
+  [data-toolbar-group] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  [data-toolbar][data-orientation="vertical"],
+  [data-toolbar-group][data-orientation="vertical"] {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  /* barely any specificity, only what the :not() weighs: more than the look a tooltip gives its trigger, less than
+     that of a Button or a Toggle put in the bar, whichever stylesheet comes first */
+  :where([data-toolbar-button], [data-toolbar-link]):not(html) {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: var(--toolbar-size);
+    max-width: 100%;
+    min-height: var(--toolbar-size);
+    padding: 0.25rem 0.625rem;
+    border: 1px solid transparent;
+    border-radius: max(0px, var(--ui-radius) - 0.125rem);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1.25;
+    text-align: center;
+    /* a word longer than a narrow screen breaks, instead of widening the page */
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-toolbar-input]) {
+    box-sizing: border-box;
+    width: 10rem;
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--toolbar-size);
+    padding: 0.25rem 0.625rem;
+    /* faint on white by itself: a text field has to show where it is */
+    border: 1px solid color-mix(in srgb, var(--ui-border), var(--ui-text) 35%);
+    border-radius: max(0px, var(--ui-radius) - 0.125rem);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font: inherit;
+  }
+
+  [data-toolbar-separator] {
+    align-self: stretch;
+    flex: none;
+    width: 1px;
+    margin: 0.25rem 0.125rem;
+    background: var(--ui-border);
+  }
+
+  [data-toolbar-separator][data-orientation="horizontal"] {
+    width: auto;
+    height: 1px;
+    margin: 0.125rem 0.25rem;
+  }
+
+  /* a group of toggles has a box of its own, which inside the bar would be a box in a box */
+  [data-toolbar] [data-toggle-group] {
+    --toggle-group-size: var(--toolbar-size);
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  [data-toolbar][data-orientation="vertical"] [data-toggle-group] {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-self: center;
+  }
+
+  :is([data-toolbar-button], [data-toolbar-link], [data-toolbar-input]):focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 1px;
+  }
+
+  /* :disabled as well, for one inside a disabled fieldset */
+  :is([data-toolbar-button], [data-toolbar-input]):is([data-disabled], :disabled) {
+    opacity: 0.5;
+  }
+
+  /* a tint of the text over whatever the background is */
+  @media (hover: hover) {
+    :is([data-toolbar-button], [data-toolbar-link]):hover:not([data-disabled], :disabled) {
+      background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent) 0 0);
+    }
+  }
+
+  :is([data-toolbar-button], [data-toolbar-link]):active:not([data-disabled], :disabled) {
+    background-image: linear-gradient(color-mix(in srgb, currentColor 16%, transparent) 0 0);
+  }
+
+  /* still marked while what it opened has the focus */
+  [data-toolbar-button][data-popup-open] {
+    background-image: linear-gradient(color-mix(in srgb, currentColor 16%, transparent) 0 0);
+  }
+
+  /* a finger needs more than a pointer */
+  @media (any-pointer: coarse) {
+    [data-toolbar] {
+      --toolbar-size: 2.75rem;
+    }
+  }
+}

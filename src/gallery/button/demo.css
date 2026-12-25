@@ -1,0 +1,56 @@
+/* What the pages of Button are laid out with: the component's own looks are its stylesheet. */
+
+/* the site dresses the submit button of a demo; this one shows its own look */
+.demo .button-demo form button[data-button][type="submit"] {
+  all: revert-layer;
+}
+
+/* nor the menu button: the page of DropdownMenu dresses every one in a demo, and this one is a Button */
+.demo [data-button][data-part="dropdown-menu-trigger"]:not([data-bare]) {
+  all: revert-layer;
+}
+
+.button-demo {
+  display: grid;
+  justify-items: center;
+}
+
+.button-stage {
+  align-content: center;
+  justify-items: center;
+  gap: 2rem;
+}
+
+.button-stage > [data-button] {
+  font-size: 1.35rem;
+}
+
+.button-stage > [data-button][data-size="small"] {
+  font-size: 1.15rem;
+}
+
+.button-stage > [data-button][data-size="large"] {
+  font-size: 1.6rem;
+}
+
+.button-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  width: min(17rem, 100%);
+  padding-block: 1.5rem;
+}
+
+.button-box output {
+  width: 100%;
+  text-align: center;
+}
+
+.button-field {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+}

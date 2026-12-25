@@ -1,0 +1,60 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  /* the label and the value share a line, the track takes the next */
+  [data-part="meter-root"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.375rem 0.75rem;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--ui-text);
+  }
+
+  [data-part="meter-label"],
+  [data-part="meter-value"] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  [data-part="meter-value"] {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-part="meter-track"] {
+    flex: 1 0 100%;
+    /* the width of a bar nobody sized; where the root is wider or narrower, flex-basis above wins */
+    width: 12rem;
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--ui-border);
+  }
+
+  [data-part="meter-indicator"] {
+    border-radius: inherit;
+    background: var(--ui-accent);
+    transition: width var(--ui-duration);
+  }
+
+  /* backgrounds are replaced there: without these the track and what is filled disappear */
+  @media (forced-colors: active) {
+    [data-part="meter-track"] {
+      background: CanvasText;
+    }
+
+    [data-part="meter-indicator"] {
+      background: Highlight;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="meter-indicator"] {
+      transition: none;
+    }
+  }
+}

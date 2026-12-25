@@ -1,0 +1,99 @@
+/* What the pages of Checkbox are laid out with: the component's own looks are its stylesheet. Every selector
+   starts with a name of this page, since the styles of all pages load together. */
+
+/* the page of Field gives a field alone in a demo a width: a box and its words take their own */
+.demo > [data-part="field-root"]:has([data-checkbox]) {
+  width: auto;
+}
+
+/* the panel of the anatomy lays its labels out for sliders */
+.driver label:has(> [data-checkbox]) {
+  display: block;
+  font-weight: 400;
+}
+
+.checkbox-stage {
+  padding: 1.5rem 1rem;
+}
+
+.checkbox-card {
+  display: grid;
+  gap: 1rem;
+  width: min(18rem, 100%);
+}
+
+.checkbox-card .checkbox-child {
+  margin-inline-start: 1.75rem;
+}
+
+/* with the surface off a box has no looks at all: this shows where it is */
+.checkbox-card [data-checkbox][data-bare] {
+  display: inline-block;
+  min-width: 1em;
+  min-height: 1em;
+  outline: 1px dashed;
+}
+
+:is(.checkbox-card, .keyboard-specimen .checkbox-log) button[type="submit"] {
+  justify-self: center;
+  padding: 0.45rem 1.1rem;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.checkbox-card > output,
+.keyboard-specimen .checkbox-log output {
+  text-align: center;
+}
+
+.keyboard-specimen .checkbox-log {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.checkbox-lamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-block-start: 0.6rem;
+}
+
+.checkbox-lamps li {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--soft);
+  font: 500 0.65rem / 1.6 var(--mono);
+  transition:
+    background-color 180ms,
+    color 180ms,
+    scale 260ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.checkbox-lamps li[data-on] {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--bg);
+  scale: 1.08;
+}
+
+.checkbox-specimen-name {
+  position: absolute;
+  color: var(--ui-text);
+  white-space: nowrap;
+}
+
+.checkbox-mix {
+  justify-self: start;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+}
+
+.checkbox-mix[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--bg);
+}

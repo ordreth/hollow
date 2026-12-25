@@ -1,0 +1,106 @@
+/* What the pages of Toggle are laid out with: the component's own looks are its stylesheet. Every selector starts
+   with a name of this page, since the styles of all pages load together. */
+
+.toggle-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.toggle-keys output {
+  flex-basis: 100%;
+  text-align: center;
+}
+
+.toggle-stage {
+  padding: 1.5rem 1rem;
+  transition: background-color 300ms;
+}
+
+.toggle-stage[data-lit] {
+  background-color: color-mix(in oklab, var(--n4) 9%, transparent);
+}
+
+.toggle-scene {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+
+/* the lamp the toggle of the playground lights, with two rings that spread from it */
+.toggle-beacon {
+  width: 5rem;
+  height: 5rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  transition:
+    background-color 300ms,
+    scale 420ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.toggle-stage[data-lit] .toggle-beacon {
+  border-color: transparent;
+  background: var(--n4);
+  scale: 1.1;
+  animation: toggle-beacon 1.8s ease-out infinite;
+}
+
+@keyframes toggle-beacon {
+  from {
+    box-shadow:
+      0 0 0 0 color-mix(in oklab, var(--n4) 55%, transparent),
+      0 0 0 0 color-mix(in oklab, var(--n4) 35%, transparent);
+  }
+
+  to {
+    box-shadow:
+      0 0 0 1.5rem transparent,
+      0 0 0 3.5rem transparent;
+  }
+}
+
+/* with the surface off a toggle has no looks at all: this shows where it is */
+.toggle-scene [data-toggle][data-bare] {
+  outline: 1px dashed;
+}
+
+.toggle-lamps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.toggle-lamps li {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--soft);
+  font: 500 0.65rem / 1.6 var(--mono);
+  transition:
+    background-color 180ms,
+    color 180ms,
+    scale 260ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.toggle-lamps li[data-on] {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--bg);
+  scale: 1.08;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle-stage,
+  .toggle-beacon,
+  .toggle-lamps li {
+    animation: none;
+    transition: none;
+  }
+
+  .toggle-stage[data-lit] .toggle-beacon {
+    animation: none;
+    box-shadow: 0 0 4rem 1rem color-mix(in oklab, var(--n4) 55%, transparent);
+  }
+}

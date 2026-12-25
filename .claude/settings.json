@@ -1,0 +1,22 @@
+{
+  "attribution": { "commit": "", "pr": "" },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [{ "type": "command", "command": "python3 -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/check.py\" format" }]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/check.py\" stop",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

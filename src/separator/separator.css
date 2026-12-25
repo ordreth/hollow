@@ -1,0 +1,25 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  /* drawn as a border: forced colours keep it, where they would drop a background */
+  [data-part="separator-root"] {
+    flex: none;
+    align-self: stretch;
+    /* an <hr> given to render brings margins and a border of its own */
+    margin: 0;
+    border: 0 solid var(--ui-border);
+  }
+
+  [data-part="separator-root"][data-orientation="horizontal"] {
+    border-block-start-width: 1px;
+  }
+
+  /* as tall as its row, and as a line of text where there is none */
+  [data-part="separator-root"][data-orientation="vertical"] {
+    display: inline-block;
+    min-height: 1.25em;
+    border-inline-start-width: 1px;
+    vertical-align: middle;
+  }
+}

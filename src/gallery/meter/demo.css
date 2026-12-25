@@ -1,0 +1,94 @@
+/* What the pages of Meter are laid out with: the component's own looks are its stylesheet. */
+
+.demo > [data-part="meter-root"] {
+  width: min(18rem, 100vw - 7rem);
+}
+
+.demo-row > [data-part="meter-root"] {
+  width: 14rem;
+}
+
+.meter-specimen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  width: min(18rem, 100vw - 5rem);
+}
+
+.meter-specimen [data-part="meter-root"] {
+  width: 100%;
+}
+
+.meter-stage {
+  align-content: center;
+  justify-items: center;
+  gap: 2.5rem;
+  padding: 2rem 1.25rem;
+}
+
+.meter-bench {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  width: min(24rem, 100%);
+}
+
+.meter-bench > [data-part="meter-root"]:not([data-bare]) {
+  width: 100%;
+  font-size: 1.25rem;
+}
+
+.meter-bench [data-part="meter-track"]:not([data-bare]) {
+  height: 1.25rem;
+}
+
+.meter-bench > [data-part="slider-root"] {
+  width: 100%;
+}
+
+.meter-tank {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  width: min(9rem, 100%);
+  padding: 0.6rem;
+  border: 2px solid var(--line);
+  border-radius: 1rem 1rem 2rem 2rem;
+}
+
+.meter-tank i {
+  height: 0.6rem;
+  border-radius: 99px;
+  background: var(--line);
+  transition: background-color 200ms;
+}
+
+.meter-tank i[data-on] {
+  background: var(--n2);
+}
+
+.meter-tank i[data-on]:nth-child(n + 7) {
+  background: var(--n1);
+}
+
+.meter-tank[data-high] i[data-on]:nth-child(n + 13) {
+  background: var(--ui-danger);
+}
+
+/* with no surface there is nothing to see: the stage draws where the parts are */
+.meter-stage [data-part="meter-track"][data-bare] {
+  width: 100%;
+  border: 1px dashed;
+}
+
+.meter-stage [data-part="meter-indicator"][data-bare] {
+  min-height: 2px;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter-tank i {
+    transition: none;
+  }
+}

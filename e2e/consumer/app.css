@@ -1,0 +1,10 @@
+/* build.mjs puts above this the imports of Tailwind and then of every stylesheet of the package */
+
+/* what an app may choose to say; the tests switch these on with ?app= */
+:root[data-app="follow"] {
+  color-scheme: light dark;
+}
+
+:root[data-app="accent"] {
+  --ui-accent: rgb(1 2 3);
+}

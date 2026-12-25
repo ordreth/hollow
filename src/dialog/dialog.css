@@ -1,0 +1,173 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  [data-part="dialog-trigger"],
+  [data-part="dialog-close"] {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font: inherit;
+  }
+
+  :is([data-part="dialog-trigger"], [data-part="dialog-close"]):focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  :is([data-part="dialog-trigger"], [data-part="dialog-close"])[data-disabled] {
+    opacity: 0.5;
+  }
+
+  [data-part="dialog-title"] {
+    margin: 0 0 0.5rem;
+    font-size: 1.25em;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  [data-part="dialog-description"] {
+    margin: 0 0 1rem;
+  }
+
+  /* a button that is only its sign. :where keeps it under a Button rendered here, whichever stylesheet comes first */
+  [data-part="dialog-close"]:where([data-icon-only]) {
+    flex: none;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--ui-radius) - 0.25rem);
+    background: none;
+    color: inherit;
+  }
+
+  /* and in the popup itself it goes to the corner, where the title leaves room for it */
+  [data-part="dialog-popup"] > [data-part="dialog-close"][data-icon-only] {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+  }
+
+  [data-part="dialog-popup"]:has(> [data-part="dialog-close"][data-icon-only]) > [data-part="dialog-title"] {
+    padding-inline-end: 2rem;
+  }
+
+  /* the layer is on the portal, not on what is in it: a Select or a second dialog opened from here is portalled
+     inside, and what it lays over the page has to land on top of this backdrop and box */
+  [data-part="dialog-portal"] {
+    position: relative;
+    z-index: var(--ui-layer);
+  }
+
+  [data-part="dialog-backdrop"] {
+    position: fixed;
+    inset: 0;
+    background: var(--ui-backdrop);
+    transition: opacity var(--ui-duration);
+  }
+
+  [data-part="dialog-backdrop"]:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+  }
+
+  [data-part="dialog-viewport"] {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem;
+    /* without a backdrop the page around the popup stays usable */
+    pointer-events: none;
+  }
+
+  /* not while it is kept mounted and closed, which `hidden` says */
+  [data-part="dialog-viewport"]:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* with one, and over another dialog, a press beside the popup belongs to this dialog */
+  [data-part="dialog-backdrop"] + [data-part="dialog-viewport"],
+  [data-part="dialog-viewport"][data-nested] {
+    pointer-events: auto;
+  }
+
+  [data-part="dialog-popup"] {
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    width: min(32rem, 100%);
+    /* centred while it fits, and from the top once it does not */
+    margin-block: auto;
+    padding: 1.5rem;
+    /* a word longer than a narrow screen breaks, instead of widening the box */
+    overflow-wrap: break-word;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    outline: none;
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    box-shadow: var(--ui-shadow);
+    transition:
+      opacity var(--ui-duration),
+      transform var(--ui-duration),
+      scale var(--ui-duration),
+      translate var(--ui-duration);
+  }
+
+  [data-part="dialog-popup"][data-open] {
+    pointer-events: auto;
+  }
+
+  [data-part="dialog-popup"]:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.96);
+  }
+
+  /* steps back behind a dialog opened from it; `scale` and `translate` leave `transform` to an animation */
+  [data-part="dialog-popup"][data-nested-dialog-open] {
+    scale: calc(1 - 0.05 * var(--nested-dialogs));
+    translate: 0 calc(-1rem * var(--nested-dialogs));
+  }
+
+  [data-part="dialog-popup"][data-nested-dialog-open]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--ui-backdrop);
+  }
+
+  [data-part="dialog-popup"][data-motion] {
+    transition-property: scale, translate;
+  }
+
+  /* a finger needs more than a pointer */
+  @media (any-pointer: coarse) {
+    [data-part="dialog-close"][data-icon-only] {
+      min-width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    [data-part="dialog-popup"]:has(> [data-part="dialog-close"][data-icon-only]) > [data-part="dialog-title"] {
+      padding-inline-end: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="dialog-backdrop"],
+    [data-part="dialog-popup"] {
+      transition: none;
+    }
+  }
+}

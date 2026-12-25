@@ -1,0 +1,5 @@
+# A version younger than three days is not installed.
+minimumReleaseAge: 4320
+strictDepBuilds: true
+# Nor one published with less proof of origin than an earlier version had.
+trustPolicy: no-downgrade

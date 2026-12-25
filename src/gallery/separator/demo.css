@@ -1,0 +1,82 @@
+/* What the pages of Separator are laid out with: the component's own looks are its stylesheet. Every selector starts
+   with a name of this page, since the styles of all pages load together. */
+
+.separator-specimen {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 5rem;
+  text-align: center;
+}
+
+.separator-specimen[data-upright] {
+  flex-direction: row;
+}
+
+.separator-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(20rem, 100%);
+  min-height: 14rem;
+}
+
+.separator-scene[data-way="vertical"] {
+  flex-direction: row;
+}
+
+/* the two halves move apart as the line turns between them */
+.separator-side {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--n1) 12%, transparent);
+  font-weight: 650;
+  text-align: center;
+  animation: separator-part 420ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.separator-side:last-child {
+  background: color-mix(in oklab, var(--n4) 14%, transparent);
+}
+
+.separator-scene[data-way="vertical"] .separator-side {
+  animation-name: separator-apart;
+}
+
+@keyframes separator-part {
+  from {
+    scale: 1 0.8;
+  }
+}
+
+@keyframes separator-apart {
+  from {
+    scale: 0.8 1;
+  }
+}
+
+/* with the surface off a separator has no looks at all: this shows where it is */
+.separator-scene [data-bare] {
+  outline: 1px dashed;
+}
+
+.separator-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.separator-keys button {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .separator-side {
+    animation: none;
+  }
+}

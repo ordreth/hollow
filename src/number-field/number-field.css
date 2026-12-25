@@ -1,0 +1,219 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  [data-part="number-field-root"] {
+    /* darker than --ui-border: the edge is what says where to type */
+    --number-field-edge: color-mix(in srgb, var(--ui-text) 50%, var(--ui-surface));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--ui-text);
+  }
+
+  [data-part="number-field-group"] {
+    display: flex;
+    box-sizing: border-box;
+    max-width: 100%;
+    border: 1px solid var(--number-field-edge);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    transition: border-color var(--ui-duration);
+  }
+
+  [data-part="number-field-input"] {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    width: 9rem;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--number-field-edge);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* in a group the edge is the group's */
+  [data-part="number-field-group"] > [data-part="number-field-input"] {
+    border: 0;
+    text-align: center;
+  }
+
+  [data-part="number-field-scrub-area"] {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    cursor: ew-resize;
+  }
+
+  [data-part="number-field-scrub-area"][data-direction="vertical"] {
+    cursor: ns-resize;
+  }
+
+  [data-part="number-field-scrub-area"] > label {
+    cursor: inherit;
+  }
+
+  /* a span, which a disabled <fieldset> does not reach: it would still change the number */
+  :where(fieldset:disabled) [data-part="number-field-scrub-area"] {
+    pointer-events: none;
+  }
+
+  [data-part="number-field-scrub-area"]:is([data-disabled], [data-readonly]) {
+    cursor: default;
+  }
+
+  [data-part="number-field-decrement"],
+  [data-part="number-field-increment"] {
+    display: inline-flex;
+    flex: none;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-width: 2.5rem;
+    padding: 0 0.5rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--ui-duration);
+  }
+
+  [data-part="number-field-decrement"] {
+    border-inline-end: 1px solid var(--ui-border);
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+  }
+
+  [data-part="number-field-increment"] {
+    border-inline-start: 1px solid var(--ui-border);
+    border-start-end-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+
+  /* text, not a background: forced colours keep it. The name of the button is its aria-label */
+  [data-part="number-field-decrement"]:empty::before {
+    content: "\2212";
+    font-size: 1.25em;
+    line-height: 1;
+  }
+
+  [data-part="number-field-increment"]:empty::before {
+    content: "+";
+    font-size: 1.25em;
+    line-height: 1;
+  }
+
+  [data-part="number-field-icon"] {
+    display: inline-flex;
+  }
+
+  :is([data-part="number-field-decrement"], [data-part="number-field-increment"]):active:not([data-disabled]) {
+    background: color-mix(in srgb, var(--ui-accent) 24%, transparent);
+  }
+
+  /* at an end of the range, or disabled, or read only */
+  :is([data-part="number-field-decrement"], [data-part="number-field-increment"]):is([data-disabled], [data-readonly]) {
+    cursor: default;
+  }
+
+  :is([data-part="number-field-decrement"], [data-part="number-field-increment"])[data-disabled]::before,
+  :is([data-part="number-field-decrement"], [data-part="number-field-increment"])[data-disabled] > * {
+    opacity: 0.4;
+  }
+
+  [data-part="number-field-group"][data-invalid],
+  [data-part="number-field-input"][data-invalid] {
+    border-color: var(--ui-danger);
+  }
+
+  /* :disabled as well, since a disabled <fieldset> reaches the input but not what Base UI knows */
+  [data-part="number-field-group"]:is([data-disabled], fieldset:where(:disabled) *),
+  [data-part="number-field-scrub-area"]:is([data-disabled], fieldset:where(:disabled) *),
+  [data-part="number-field-input"]:where(:not([data-part="number-field-group"] > *)):disabled {
+    opacity: 0.5;
+  }
+
+  [data-part="number-field-input"]:focus-visible,
+  [data-part="number-field-group"]:has(> [data-part="number-field-input"]:focus-visible) {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  /* one ring is enough */
+  [data-part="number-field-group"] > [data-part="number-field-input"]:focus-visible {
+    outline: none;
+  }
+
+  /* after a press with a finger, the buttons keep the focus to themselves */
+  [data-part="number-field-decrement"]:focus-visible,
+  [data-part="number-field-increment"]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: -2px;
+  }
+
+  /* it is put in the body, away from everything it would inherit from */
+  [data-part="number-field-scrub-area-cursor"] {
+    z-index: var(--ui-layer);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--ui-text);
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 2px var(--ui-surface)) drop-shadow(0 0 2px var(--ui-surface));
+  }
+
+  [data-part="number-field-scrub-area-cursor"]:empty::before {
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+  }
+
+  @media (hover: hover) {
+    :is([data-part="number-field-decrement"], [data-part="number-field-increment"]):hover:not(
+      [data-disabled],
+      [data-readonly]
+    ) {
+      background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+    }
+  }
+
+  /* a finger needs more than a pointer, and a smaller text field makes a phone zoom into it */
+  @media (any-pointer: coarse) {
+    [data-part="number-field-input"] {
+      min-height: 2.75rem;
+      font-size: max(1em, 16px);
+    }
+
+    [data-part="number-field-decrement"],
+    [data-part="number-field-increment"] {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+
+    [data-part="number-field-scrub-area"] {
+      padding-block: 0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="number-field-group"],
+    [data-part="number-field-decrement"],
+    [data-part="number-field-increment"] {
+      transition: none;
+    }
+  }
+}

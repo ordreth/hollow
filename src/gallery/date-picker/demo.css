@@ -1,0 +1,56 @@
+/* What the gallery needs around DatePicker: the component's own looks are its stylesheet. Every selector starts with a
+   name of this page, since the styles of all pages load together. The calendar in it is put right by the demo.css of
+   its own page. */
+
+.date-picker-sheet {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.25rem 0.5rem;
+  text-align: center;
+}
+
+.date-picker-sheet :is([data-part="field-root"], fieldset) {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.date-picker-sheet output {
+  color: var(--soft);
+  font: 600 1.05rem / 1.4 var(--display);
+}
+
+.date-picker-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* room kept for the anatomy's picker, so that nothing jumps when it opens */
+.date-picker-driver {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+/* the trigger and the popup of the anatomy, drawn flat on a plane */
+.date-picker-plane [data-part="date-picker-trigger"] {
+  position: absolute;
+  min-width: 0;
+}
+
+.date-picker-plane [data-part="popover-popup"] {
+  position: absolute;
+  padding: 0.5rem;
+}
+
+/* the surface taken off this one picker: gallery.css reverts only what carries the mark */
+[data-part="popover-popup"][data-bare] [data-part^="calendar-"] {
+  all: revert;
+}

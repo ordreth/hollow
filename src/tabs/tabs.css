@@ -1,0 +1,150 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  /* as wide as there is room for, whatever is around: the list scrolls in it */
+  [data-part="tabs-root"] {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--ui-text);
+  }
+
+  [data-part="tabs-root"][data-orientation="vertical"] {
+    display: flex;
+  }
+
+  [data-part="tabs-list"] {
+    position: relative;
+    /* an indicator given a negative z-index stays between the list and its tabs */
+    isolation: isolate;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    /* a shadow and not a border, so that the indicator lies on the line */
+    box-shadow: inset 0 -1px var(--ui-border);
+  }
+
+  [data-part="tabs-list"][data-orientation="vertical"] {
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 45%;
+    overflow: visible;
+    border-inline-end: 1px solid var(--ui-border);
+    box-shadow: none;
+  }
+
+  [data-tabs-tab] {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    margin: 0;
+    padding: 0.375rem 0.75rem;
+    border: 0;
+    border-radius: var(--ui-radius);
+    background: transparent;
+    color: color-mix(in srgb, var(--ui-text) 75%, transparent);
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--ui-duration);
+  }
+
+  [data-tabs-tab][data-orientation="vertical"] {
+    justify-content: flex-start;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* inside the tab: a list that scrolls would cut an outline around it */
+  [data-tabs-tab]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: -2px;
+  }
+
+  [data-tabs-tab]:is(:hover, [data-active]):not([data-disabled]) {
+    color: var(--ui-text);
+  }
+
+  [data-tabs-tab][data-disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  /* with no indicator to see, or none yet on a server's page, the tab marks itself */
+  [data-part="tabs-list"]:not(:has(> [data-part="tabs-indicator"]:not([hidden]))) > [data-tabs-tab][data-active] {
+    background: color-mix(in srgb, var(--ui-accent) 14%, transparent);
+  }
+
+  /* Base UI measures the active tab into the variables; CSS moves. Physical left, as that is what it measures. */
+  [data-part="tabs-indicator"] {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--active-tab-width);
+    height: 2px;
+    background: var(--ui-accent);
+    translate: var(--active-tab-left) 0;
+    pointer-events: none;
+    transition:
+      translate var(--ui-duration),
+      width var(--ui-duration),
+      height var(--ui-duration);
+  }
+
+  /* on the side the panel is, over the line */
+  [data-part="tabs-indicator"][data-orientation="vertical"] {
+    top: 0;
+    bottom: auto;
+    left: auto;
+    inset-inline-end: -1px;
+    width: 2px;
+    height: var(--active-tab-height);
+    translate: 0 var(--active-tab-top);
+  }
+
+  [data-part="tabs-panel"] {
+    padding: 0.75rem;
+    border-radius: var(--ui-radius);
+  }
+
+  [data-part="tabs-panel"][data-orientation="vertical"] {
+    flex: 1;
+    min-width: 0;
+  }
+
+  [data-part="tabs-panel"]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: -2px;
+  }
+
+  /* gone at once, or two panels stand one under the other for a moment */
+  [data-part="tabs-panel"][data-ending-style] {
+    display: none;
+  }
+
+  /* forced colours drop backgrounds, and both marks are one */
+  @media (forced-colors: active) {
+    [data-part="tabs-indicator"] {
+      background: Highlight;
+    }
+
+    [data-tabs-tab][data-active] {
+      text-decoration: underline;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-tabs-tab],
+    [data-part="tabs-indicator"] {
+      transition: none;
+    }
+  }
+}

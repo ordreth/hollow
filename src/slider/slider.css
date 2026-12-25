@@ -1,0 +1,152 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  /* the label and the value share a line, the control takes the next */
+  [data-part="slider-root"] {
+    --slider-thumb: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 0.75rem;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--ui-text);
+  }
+
+  [data-part="slider-value"] {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-part="slider-control"] {
+    display: flex;
+    flex: 1 0 100%;
+    box-sizing: border-box;
+    align-items: center;
+    /* the width of a slider nobody sized; where the root is wider or narrower, flex-basis above wins */
+    width: 12rem;
+    height: 2rem;
+    /* half a thumb at each end, so that it stays inside at the smallest and the largest value */
+    padding-inline: calc(var(--slider-thumb) / 2);
+    cursor: pointer;
+    /* a finger moving down the page still scrolls it */
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [data-part="slider-track"] {
+    width: 100%;
+    height: 0.375rem;
+    border-radius: 99px;
+    background: var(--ui-border);
+  }
+
+  [data-part="slider-indicator"] {
+    border-radius: inherit;
+    background: var(--ui-accent);
+  }
+
+  [data-part="slider-thumb"] {
+    box-sizing: border-box;
+    width: var(--slider-thumb);
+    height: var(--slider-thumb);
+    border: 2px solid var(--ui-accent);
+    border-radius: 50%;
+    background: var(--ui-surface);
+    transition: box-shadow var(--ui-duration);
+  }
+
+  /* the focus is on the input inside the thumb */
+  [data-part="slider-thumb"]:has(:focus-visible) {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    [data-part="slider-thumb"]:hover:not([data-disabled]) {
+      box-shadow: 0 0 0 0.375rem color-mix(in srgb, var(--ui-accent) 18%, transparent);
+    }
+  }
+
+  [data-part="slider-thumb"]:active:not([data-disabled]) {
+    box-shadow: 0 0 0 0.375rem color-mix(in srgb, var(--ui-accent) 28%, transparent);
+  }
+
+  [data-part="slider-root"][data-invalid] [data-part="slider-indicator"] {
+    background: var(--ui-danger);
+  }
+
+  [data-part="slider-root"][data-invalid] [data-part="slider-thumb"] {
+    border-color: var(--ui-danger);
+  }
+
+  /* the control only: the label and the value stay readable. :disabled as well, since a disabled <fieldset> reaches
+     the inputs but not what Base UI knows */
+  [data-part="slider-root"]:is([data-disabled], :disabled *) [data-part="slider-control"] {
+    opacity: 0.5;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  [data-part="slider-root"][data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: center;
+    width: fit-content;
+  }
+
+  [data-part="slider-root"][data-orientation="vertical"] [data-part="slider-value"] {
+    margin-inline-start: 0;
+  }
+
+  [data-part="slider-control"][data-orientation="vertical"] {
+    flex: none;
+    flex-direction: column;
+    width: 2rem;
+    height: 10rem;
+    padding-inline: 0;
+    padding-block: calc(var(--slider-thumb) / 2);
+    touch-action: pan-x;
+  }
+
+  [data-part="slider-track"][data-orientation="vertical"] {
+    width: 0.375rem;
+    height: 100%;
+  }
+
+  /* a finger needs more than a pointer */
+  @media (any-pointer: coarse) {
+    [data-part="slider-root"] {
+      --slider-thumb: 1.5rem;
+    }
+
+    [data-part="slider-control"] {
+      height: 2.75rem;
+    }
+
+    [data-part="slider-control"][data-orientation="vertical"] {
+      width: 2.75rem;
+      height: 10rem;
+    }
+  }
+
+  /* backgrounds are replaced there: without these the track and what is filled disappear */
+  @media (forced-colors: active) {
+    [data-part="slider-track"] {
+      background: CanvasText;
+    }
+
+    [data-part="slider-indicator"],
+    [data-part="slider-root"][data-invalid] [data-part="slider-indicator"] {
+      background: Highlight;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="slider-thumb"] {
+      transition: none;
+    }
+  }
+}

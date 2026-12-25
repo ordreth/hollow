@@ -1,0 +1,122 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  /* data-button, not data-part: as the trigger of a dialog or a menu it carries the part of that one. The second
+     selector only adds weight, so that this look wins over theirs whichever stylesheet comes first */
+  :is([data-button], [data-button][data-part]) {
+    --button-size: 2.25rem;
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: var(--button-size);
+    max-width: 100%;
+    min-height: var(--button-size);
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font: inherit;
+    /* low enough that the height is the size's, whether it holds words or only a sign */
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    /* a word longer than a narrow screen breaks, instead of widening the page */
+    overflow-wrap: anywhere;
+  }
+
+  /* looks the app asks for with data-variant and data-size */
+  [data-button][data-variant="primary"] {
+    border-color: transparent;
+    background: var(--ui-accent);
+    color: var(--ui-surface);
+  }
+
+  [data-button][data-variant="danger"] {
+    border-color: transparent;
+    background: var(--ui-danger);
+    color: var(--ui-surface);
+  }
+
+  [data-button][data-variant="quiet"] {
+    border-color: transparent;
+    background: transparent;
+    color: inherit;
+  }
+
+  [data-button][data-size="small"] {
+    --button-size: 1.75rem;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.625rem;
+    font-size: 0.875em;
+  }
+
+  [data-button][data-size="large"] {
+    --button-size: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    font-size: 1.125em;
+  }
+
+  /* a button that is only its sign */
+  [data-button][data-icon-only] {
+    flex: none;
+    padding: 0.375rem;
+  }
+
+  [data-part="button-leading"],
+  [data-part="button-icon"] {
+    display: inline-flex;
+    flex: none;
+  }
+
+  [data-button]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  /* :disabled as well, for one inside a disabled fieldset */
+  [data-button]:is([data-disabled], :disabled) {
+    opacity: 0.5;
+  }
+
+  [data-button][aria-busy="true"] {
+    cursor: progress;
+  }
+
+  /* a tint of the text over whatever the background is */
+  @media (hover: hover) {
+    [data-button]:hover:not([data-disabled], :disabled) {
+      background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent) 0 0);
+    }
+  }
+
+  [data-button]:active:not([data-disabled], :disabled) {
+    background-image: linear-gradient(color-mix(in srgb, currentColor 16%, transparent) 0 0);
+  }
+
+  [data-button] [data-spin] {
+    animation: ui-button-spin 0.9s linear infinite;
+  }
+
+  @keyframes ui-button-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  /* a finger needs more than a pointer */
+  @media (any-pointer: coarse) {
+    [data-button][data-icon-only] {
+      --button-size: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-button] [data-spin] {
+      animation: none;
+    }
+  }
+}

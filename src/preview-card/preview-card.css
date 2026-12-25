@@ -1,0 +1,183 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  /* the link is the app's and keeps its looks; only the focus is drawn */
+  [data-part="preview-card-trigger"]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  /* The room there is goes on the positioner, the width of the card on the popup. Not one min() of the two: to
+     measure a popup with a Viewport, Base UI says --available-width is max-content, which min() cannot take. */
+  [data-part="preview-card-positioner"] {
+    z-index: var(--ui-layer);
+    max-width: var(--available-width);
+  }
+
+  [data-part="preview-card-popup"] {
+    position: relative;
+    box-sizing: border-box;
+    max-width: 20rem;
+    max-height: var(--available-height);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem;
+    overflow-wrap: break-word;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    outline: none;
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    box-shadow: var(--ui-shadow);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--ui-duration),
+      transform var(--ui-duration);
+  }
+
+  /* the arrow sticks out of the box, so a box that has one cannot scroll: it would be cut off */
+  [data-part="preview-card-popup"]:has(> [data-part="preview-card-arrow"]) {
+    max-height: none;
+    overflow: visible;
+  }
+
+  [data-part="preview-card-popup"]:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  /* a square turned on its corner, half out of the card, with the border on the two sides that show */
+  [data-part="preview-card-arrow"]:empty {
+    box-sizing: border-box;
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 0 solid var(--ui-border);
+    background: var(--ui-surface);
+    rotate: 45deg;
+  }
+
+  [data-part="preview-card-arrow"][data-side="top"] {
+    bottom: calc(-0.3125rem - 0.5px);
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+  }
+
+  [data-part="preview-card-arrow"][data-side="bottom"] {
+    top: calc(-0.3125rem - 0.5px);
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+
+  [data-part="preview-card-arrow"]:is([data-side="left"], [data-side="inline-start"]) {
+    right: calc(-0.3125rem - 0.5px);
+    border-width: 1px 1px 0 0;
+  }
+
+  [data-part="preview-card-arrow"]:is([data-side="right"], [data-side="inline-end"]) {
+    left: calc(-0.3125rem - 0.5px);
+    border-width: 0 0 1px 1px;
+  }
+
+  /* right to left the two logical sides trade places. Not :dir(), which builds rewrite to guess from the language */
+  [dir="rtl"] [data-part="preview-card-arrow"][data-side="inline-start"] {
+    right: auto;
+    left: calc(-0.3125rem - 0.5px);
+    border-width: 0 0 1px 1px;
+  }
+
+  [dir="rtl"] [data-part="preview-card-arrow"][data-side="inline-end"] {
+    right: calc(-0.3125rem - 0.5px);
+    left: auto;
+    border-width: 1px 1px 0 0;
+  }
+
+  /* One card for several links: with a Viewport it glides and resizes from one to the next. */
+  [data-part="preview-card-positioner"]:has([data-part="preview-card-viewport"]) {
+    width: var(--positioner-width);
+    height: var(--positioner-height);
+    transition:
+      top var(--ui-duration),
+      right var(--ui-duration),
+      bottom var(--ui-duration),
+      left var(--ui-duration),
+      transform var(--ui-duration);
+  }
+
+  [data-part="preview-card-popup"]:has(> [data-part="preview-card-viewport"]) {
+    width: var(--popup-width, auto);
+    height: var(--popup-height, auto);
+    padding: 0;
+    transition:
+      opacity var(--ui-duration),
+      transform var(--ui-duration),
+      width var(--ui-duration),
+      height var(--ui-duration);
+  }
+
+  /* after the rule above, which has the same weight */
+  [data-part="preview-card-popup"]:is([data-instant], [data-motion]) {
+    transition: none;
+  }
+
+  /* a spring animates how it comes and goes, and leaves the change of size to CSS */
+  [data-part="preview-card-popup"][data-motion]:has(> [data-part="preview-card-viewport"]) {
+    transition:
+      width var(--ui-duration),
+      height var(--ui-duration);
+  }
+
+  [data-part="preview-card-viewport"] {
+    position: relative;
+    box-sizing: border-box;
+    overflow: clip;
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    border-radius: inherit;
+  }
+
+  /* as wide as their own content, so that words do not wrap again while the card resizes around them */
+  [data-part="preview-card-viewport"] > :is([data-current], [data-previous]) {
+    width: max-content;
+    max-width: calc(min(20rem, 100vw - 1rem) - 2rem - 2px);
+    transition:
+      opacity var(--ui-duration),
+      translate var(--ui-duration);
+  }
+
+  /* the old content stays on top of the new while it leaves */
+  [data-part="preview-card-viewport"] > [data-previous] {
+    position: absolute;
+    inset: 1rem auto auto 1rem;
+  }
+
+  [data-part="preview-card-viewport"] > :is([data-previous][data-ending-style], [data-current][data-starting-style]) {
+    opacity: 0;
+  }
+
+  [data-part="preview-card-viewport"][data-activation-direction*="right"] > [data-current][data-starting-style],
+  [data-part="preview-card-viewport"][data-activation-direction*="left"] > [data-previous][data-ending-style] {
+    translate: 1rem 0;
+  }
+
+  [data-part="preview-card-viewport"][data-activation-direction*="left"] > [data-current][data-starting-style],
+  [data-part="preview-card-viewport"][data-activation-direction*="right"] > [data-previous][data-ending-style] {
+    translate: -1rem 0;
+  }
+
+  [data-part="preview-card-positioner"][data-instant],
+  [data-part="preview-card-viewport"][data-instant] > * {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="preview-card-popup"],
+    [data-part="preview-card-popup"]:has(> [data-part="preview-card-viewport"]),
+    [data-part="preview-card-popup"][data-motion]:has(> [data-part="preview-card-viewport"]),
+    [data-part="preview-card-positioner"]:has([data-part="preview-card-viewport"]),
+    [data-part="preview-card-viewport"] > :is([data-current], [data-previous]) {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,180 @@
+@import "../styles/tokens.css";
+
+/* A layer, so that the styles of whoever uses it win without a fight over specificity. */
+@layer components {
+  /* the box of a field: around the input and its buttons, or the input alone */
+  [data-part="autocomplete-input-group"],
+  [data-part="autocomplete-input"] {
+    box-sizing: border-box;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font: inherit;
+  }
+
+  [data-part="autocomplete-input-group"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    min-width: 14rem;
+    padding: 0.25rem;
+    cursor: text;
+  }
+
+  [data-part="autocomplete-input"] {
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+  }
+
+  [data-part="autocomplete-input-group"] [data-part="autocomplete-input"] {
+    flex: 1;
+    width: 4rem;
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    outline: none;
+  }
+
+  [data-part="autocomplete-trigger"],
+  [data-part="autocomplete-clear"] {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--ui-radius) - 0.25rem);
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+
+  [data-part="autocomplete-popup"] [data-part="autocomplete-input"] {
+    flex: none;
+    margin-block-end: 0.25rem;
+  }
+
+  :is([data-part="autocomplete-input-group"], [data-part="autocomplete-input"])[data-invalid] {
+    border-color: var(--ui-danger);
+  }
+
+  [data-part="autocomplete-input-group"][data-disabled],
+  [data-part="autocomplete-input"]:disabled {
+    opacity: 0.5;
+  }
+
+  /* inside a field that is already faded */
+  [data-part="autocomplete-input-group"][data-disabled] [data-part="autocomplete-input"] {
+    opacity: 1;
+  }
+
+  [data-part="autocomplete-input-group"]:focus-within,
+  :not([data-part="autocomplete-input-group"]) > [data-part="autocomplete-input"]:focus-visible,
+  [data-part="autocomplete-trigger"]:focus-visible,
+  [data-part="autocomplete-clear"]:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+
+  [data-part="autocomplete-positioner"] {
+    z-index: var(--ui-layer);
+    outline: none;
+  }
+
+  [data-part="autocomplete-popup"] {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    /* the width of the field, not of whatever is left after filtering */
+    width: max(var(--anchor-width), 14rem);
+    max-width: var(--available-width);
+    max-height: min(22rem, var(--available-height));
+    padding: 0.25rem;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    outline: none;
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    box-shadow: var(--ui-shadow);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--ui-duration),
+      transform var(--ui-duration);
+  }
+
+  /* what is typed is a value too: with nothing to suggest and nothing to say, no empty box */
+  [data-part="autocomplete-popup"][data-empty]:not(:has(> :not([data-part="autocomplete-list"], :empty))) {
+    visibility: hidden;
+  }
+
+  [data-part="autocomplete-popup"][data-starting-style],
+  [data-part="autocomplete-popup"][data-ending-style] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  [data-part="autocomplete-popup"][data-motion] {
+    transition: none;
+  }
+
+  [data-part="autocomplete-list"] {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  [data-part="autocomplete-item"] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: calc(var(--ui-radius) - 0.25rem);
+    outline: none;
+    cursor: default;
+    user-select: none;
+  }
+
+  [data-part="autocomplete-item"][data-highlighted] {
+    background: var(--ui-accent);
+    color: var(--ui-surface);
+  }
+
+  [data-part="autocomplete-item"][data-disabled] {
+    opacity: 0.5;
+  }
+
+  /* both stay in the DOM to be announced, so they take room only while they say something */
+  [data-part="autocomplete-empty"]:not(:empty),
+  [data-part="autocomplete-status"]:not(:empty) {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.875em;
+  }
+
+  [data-part="autocomplete-group-label"] {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75em;
+    font-weight: 600;
+  }
+
+  [data-part="autocomplete-separator"] {
+    height: 1px;
+    margin: 0.25rem -0.25rem;
+    background: var(--ui-border);
+  }
+
+  /* a smaller text field makes a phone zoom into it */
+  @media (any-pointer: coarse) {
+    [data-part="autocomplete-input"] {
+      font-size: max(1em, 16px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-part="autocomplete-popup"] {
+      transition: none;
+    }
+  }
+}

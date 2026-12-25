@@ -1,0 +1,119 @@
+/* What the pages of Progress are laid out with: the component's own looks are its stylesheet. */
+
+.demo > [data-part="progress-root"],
+.demo > div:has(> [data-part="progress-root"]) {
+  width: min(18rem, 100vw - 7rem);
+}
+
+.demo-row > [data-part="progress-root"],
+.demo-row > div:has(> [data-part="progress-root"]) {
+  width: 14rem;
+}
+
+.progress-specimen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  width: min(18rem, 100vw - 5rem);
+}
+
+.progress-specimen [data-part="progress-root"] {
+  width: 100%;
+}
+
+.progress-stage {
+  align-content: center;
+  justify-items: center;
+  gap: 2.5rem;
+  padding: 2rem 1.25rem;
+}
+
+.progress-bench {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  width: min(24rem, 100%);
+}
+
+.progress-bench > [data-part="progress-root"]:not([data-bare]) {
+  width: 100%;
+  font-size: 1.25rem;
+}
+
+.progress-bench [data-part="progress-track"]:not([data-bare]) {
+  height: 1.25rem;
+}
+
+.progress-bench > [data-part="slider-root"] {
+  width: 100%;
+}
+
+.progress-lamps {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.6rem;
+  width: min(24rem, 100%);
+}
+
+.progress-lamps i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--line);
+  transition:
+    scale 320ms cubic-bezier(0.3, 1.7, 0.5, 1),
+    background-color 160ms;
+  scale: 0.55;
+}
+
+.progress-lamps i[data-on] {
+  background: var(--n1);
+  scale: 1;
+}
+
+.progress-lamps i[data-on]:nth-child(3n) {
+  background: var(--n2);
+}
+
+.progress-lamps i[data-on]:nth-child(4n + 1) {
+  background: var(--n3);
+}
+
+/* nobody knows: they breathe one after the other */
+.progress-lamps[data-unknown="true"] i {
+  animation: progress-breathe 1.2s ease-in-out infinite alternate;
+}
+
+.progress-lamps[data-unknown="true"] i:nth-child(2n) {
+  animation-delay: 300ms;
+}
+
+.progress-lamps[data-unknown="true"] i:nth-child(3n) {
+  animation-delay: 600ms;
+}
+
+@keyframes progress-breathe {
+  to {
+    background: var(--n2);
+    scale: 0.9;
+  }
+}
+
+/* with no surface there is nothing to see: the stage draws where the parts are */
+.progress-stage [data-part="progress-track"][data-bare] {
+  width: 100%;
+  border: 1px dashed;
+}
+
+.progress-stage [data-part="progress-indicator"][data-bare] {
+  min-height: 2px;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-lamps i,
+  .progress-lamps[data-unknown="true"] i {
+    animation: none;
+    transition: none;
+  }
+}

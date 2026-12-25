@@ -1,0 +1,124 @@
+/* What the examples of ScrollArea are laid out with: the component's own looks are its stylesheet. */
+
+/* all docs load together: only what carries a log class is dressed here */
+/* sizes of their own, or nothing overflows */
+.log-box,
+.log-row,
+.log-hold {
+  width: min(20rem, 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+
+.log-box {
+  height: 13rem;
+}
+
+.log-hold {
+  max-height: 11rem;
+}
+
+.demo > :is(.log-box, .log-row, .log-grows) {
+  margin: 1rem;
+}
+
+/* a column of its own width, or it is as wide as what it holds */
+.demo:has(> :is(.log-box, .log-row, .log-grows)) {
+  grid-template-columns: minmax(0, 24rem);
+}
+
+.demo > :is(.log-box, .log-row) {
+  justify-self: stretch;
+  width: auto;
+}
+
+.log-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log-lines li {
+  padding: 0.4rem 0.9rem;
+}
+
+.log-table {
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: start;
+}
+
+.log-table :is(th, td) {
+  padding: 0.45rem 0.9rem;
+  text-align: start;
+}
+
+.log-flags {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log-flags a {
+  display: block;
+  padding: 1.25rem 1.5rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.log-fade {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 min(3rem, var(--scroll-area-overflow-y-start, 0px)),
+    #000 calc(100% - min(3rem, var(--scroll-area-overflow-y-end, 3rem))),
+    transparent
+  );
+}
+
+.log-grows {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  justify-self: stretch;
+}
+
+.log-grows > div:first-child {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.log-grows button {
+  padding: 0.45rem 1.1rem;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.log-grows button + button {
+  border: 1px solid var(--line);
+  background: none;
+  color: inherit;
+}
+
+/* the playground's box, narrower than a phone's stage */
+.stage > .log-box {
+  width: min(20rem, 100% - 2rem);
+  height: 18rem;
+}
+
+/* the box drawn flat for the anatomy */
+.log-plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 264px;
+  height: 168px;
+}
+
+.stage .log-lines li {
+  white-space: nowrap;
+}

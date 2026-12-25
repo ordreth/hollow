@@ -1,0 +1,160 @@
+/* a toast that stays inside a box of the page instead of the corner of the screen, for the playground, the
+   anatomy and the keyboard */
+
+/* in the page it takes the page's own layers, under the sticky menu */
+.toast-inline[data-part="toast-viewport"] {
+  position: absolute;
+  z-index: 1;
+}
+
+.toast-inline.at-bottom-left {
+  inset-inline: 1rem auto;
+}
+
+.toast-inline.at-top {
+  --ui-toast-rise: 1;
+  inset-block: 1rem auto;
+  inset-inline: 0;
+  margin-inline: auto;
+}
+
+.toast-inline.at-top > [data-part="toast-root"] {
+  inset-block: 0 auto;
+  transform-origin: top center;
+}
+
+/* a livelier landing than the surface's: it overshoots and settles */
+.toast-inline > [data-part="toast-root"]:not([data-bare]) {
+  transition-timing-function: cubic-bezier(0.22, 1.4, 0.36, 1), ease, ease;
+  transition-duration: 0.55s, 0.3s, 0.15s;
+}
+
+/* the site's h2 is a headline, and a toast's title is not one */
+[data-part="toast-title"]:not([data-bare]) {
+  margin: 0;
+  font-size: 1rem;
+  font-variation-settings:
+    "wdth" 92,
+    "wght" 700;
+  line-height: 1.4;
+}
+
+/* the playground: a sky the news drops into, rings where it lands, and a tape of what happened */
+
+.toast-stage {
+  position: relative;
+  min-height: 30rem;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  overflow: hidden;
+}
+
+.toast-rings {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.toast-rings.at-bottom-right {
+  right: 8rem;
+  bottom: 3rem;
+}
+
+.toast-rings.at-bottom-left {
+  left: 8rem;
+  bottom: 3rem;
+}
+
+.toast-rings.at-top {
+  left: 50%;
+  top: 3rem;
+}
+
+.toast-rings i {
+  position: absolute;
+  inset: -3rem;
+  width: 6rem;
+  height: 6rem;
+  border: 2px solid var(--n1);
+  border-radius: 50%;
+}
+
+.toast-count {
+  font: 800 clamp(4rem, 12vw, 7rem) / 1 var(--mono);
+  color: var(--n1);
+  opacity: 0.35;
+}
+
+.toast-send {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.toast-send button,
+.toast-try button {
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--solid);
+  font-weight: 600;
+}
+
+.toast-tape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  width: 100%;
+}
+
+.toast-tape li {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--solid);
+  font: 600 0.75rem var(--mono);
+}
+
+.toast-tape li:last-child {
+  border-color: var(--n1);
+  color: var(--n1);
+}
+
+/* the anatomy and the keyboard: room kept, so that nothing jumps when one arrives */
+.toast-box {
+  position: relative;
+  width: min(20rem, 100%);
+  min-height: 15rem;
+  overflow: hidden;
+}
+
+.toast-try {
+  display: flex;
+  justify-content: center;
+  padding-block: 0.5rem;
+}
+
+/* the panel beside the planes is tall: the stage stays at the top of it */
+.exploder:has(.toast-driver) {
+  align-items: start;
+}
+
+.toast-field {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-inline > [data-part="toast-root"]:not([data-bare]) {
+    transition: none;
+  }
+}

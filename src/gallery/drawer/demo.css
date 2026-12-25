@@ -1,0 +1,108 @@
+/* a drawer that opens inside a box of the page instead of over it, for the anatomy and the keyboard */
+
+/* in the page it takes the page's own layers, under the sticky menu */
+[data-part="drawer-portal"]:has(> .drawer-inline) {
+  z-index: auto;
+}
+
+/* these are lines or whole screens, which say nothing by being outlined */
+:root[data-xray] :is([data-part="drawer-portal"], [data-part="drawer-viewport"]) {
+  outline: none;
+}
+
+.drawer-box {
+  width: min(17rem, 100%);
+  padding-block: 1rem;
+}
+
+/* room kept for it, so that nothing jumps when it opens */
+.drawer-slot {
+  min-height: 17rem;
+}
+
+/* the panel beside the planes is tall: the stage stays at the top of it */
+.exploder:has(.drawer-driver) {
+  align-items: start;
+}
+
+/* the site's h2 is a headline, and a drawer's title is not one */
+[data-part="drawer-title"]:not([data-bare]) {
+  font-size: 1.5rem;
+  font-variation-settings:
+    "wdth" 92,
+    "wght" 700;
+  line-height: 1.2;
+}
+
+.drawer-inline[data-part="drawer-viewport"] {
+  position: static;
+  overflow: hidden;
+  margin-block-start: 0.5rem;
+}
+
+.drawer-inline > [data-part="drawer-popup"] {
+  padding-inline: 1.25rem;
+  text-align: start;
+}
+
+.drawer-field {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+}
+
+.drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+
+/* the playground: a phone's outline, with an edge lit where the drawer comes from, and a tape of what happened */
+
+.drawer-stage {
+  align-content: center;
+  gap: 1.5rem;
+  padding: 3.5rem 1.25rem 1.25rem;
+}
+
+.drawer-phone {
+  position: relative;
+  width: 9rem;
+  height: 15rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--panel);
+}
+
+.drawer-phone i {
+  position: absolute;
+  border-radius: 0.75rem;
+  background: var(--beam);
+}
+
+.drawer-tape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  width: 100%;
+}
+
+.drawer-tape li {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--solid);
+  font: 600 0.75rem var(--mono);
+}
+
+.drawer-tape li:last-child {
+  border-color: var(--n1);
+  color: var(--n1);
+}
