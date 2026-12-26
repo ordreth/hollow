@@ -5,8 +5,8 @@ request, stores nothing and never inserts raw HTML.
 
 ## Reporting a vulnerability
 
-Please **do not disclose a security problem publicly**. Report it privately by e-mail to **contact@ordreth.com**.
-Include:
+Please **do not disclose a security problem publicly**. Report it privately, [on GitHub](https://github.com/ordreth/hollow/security/advisories/new) or by
+e-mail to **contact@ordreth.com**. Include:
 
 - what you found and where (the component, the props, the steps);
 - what an attacker needs, and what they gain;

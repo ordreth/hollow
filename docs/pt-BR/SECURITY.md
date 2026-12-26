@@ -5,8 +5,8 @@ de rede, não armazena nada e nunca insere HTML cru.
 
 ## Relatar uma vulnerabilidade
 
-Por favor, **não divulgue um problema de segurança publicamente**. Relate-o em particular pelo e-mail
-**contact@ordreth.com**. Inclua:
+Por favor, **não divulgue um problema de segurança publicamente**. Relate-o em particular, [pelo GitHub](https://github.com/ordreth/hollow/security/advisories/new) ou
+pelo e-mail **contact@ordreth.com**. Inclua:
 
 - o que você encontrou e onde (o componente, as props, os passos);
 - o que um atacante precisa e o que ele ganha;
