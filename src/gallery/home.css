@@ -7,18 +7,9 @@
   text-align: center;
 }
 
-.nautilus {
-  width: clamp(6rem, 20svh, 10.5rem);
-  height: auto;
-}
-
-.nautilus img {
-  width: 100%;
-}
-
 .wordmark {
   display: grid;
-  font-size: clamp(5rem, min(17vw, 28svh), 13rem);
+  font-size: clamp(3.75rem, min(14.5vw, 30svh), 13rem);
   line-height: 0.95;
   white-space: nowrap;
   user-select: none;
@@ -50,6 +41,15 @@
   color: transparent;
   pointer-events: none;
   mask-image: radial-gradient(26rem circle at var(--mx, 30%) var(--my, 80%), #000 40%, rgb(0 0 0 / 72%) 85%);
+}
+
+/* the second word arrives empty, and takes the colour as the cursor nears */
+.wordmark-fill [data-empty] {
+  visibility: hidden;
+}
+
+.wordmark-outline [data-empty] {
+  color: color-mix(in oklab, var(--primary) calc(var(--swell, 0) * 100%), var(--bg));
 }
 
 /* the rings pass behind the words, not through them */

@@ -1,15 +1,17 @@
 import { useEffect, useRef } from "react";
 import { reducedMotion } from "../router";
 
-// Hollow letters that swell towards the cursor, and fill with colour only where it is.
-export function Wordmark({ text }: { text: string }) {
+// Hollow letters that swell towards the cursor, and fill with colour only where it is. Those of `empty` stay empty
+// until the cursor is on them.
+export function Wordmark({ text, empty }: { text: string; empty: string }) {
+  const full = `${text} ${empty}`;
   const root = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     const word = root.current;
     if (!word || reducedMotion()) return;
     const letters = word.querySelectorAll<HTMLElement>("[data-letter]");
-    const swell = Array.from({ length: text.length }, () => 0);
+    const swell = Array.from({ length: full.length }, () => 0);
     const pointer = { x: -1e4, y: -1e4 };
     // one sweep across the word on arrival; after that only the cursor moves it
     let sweep: number | null = performance.now();
@@ -39,9 +41,11 @@ export function Wordmark({ text }: { text: string }) {
         const next = value + (goal - value) * 0.14;
         swell[index] = next;
         const settings = `"wdth" ${Math.round(78 + next * 62)}, "wght" ${Math.round(700 + next * 200)}`;
-        for (const copy of [index, index + text.length]) {
+        for (const copy of [index, index + full.length]) {
           const letter = letters[copy];
-          if (letter) letter.style.fontVariationSettings = settings;
+          if (!letter) continue;
+          letter.style.fontVariationSettings = settings;
+          letter.style.setProperty("--swell", next.toFixed(2));
         }
       }
       if (moving) wake();
@@ -64,17 +68,17 @@ export function Wordmark({ text }: { text: string }) {
       cancelAnimationFrame(frame);
       removeEventListener("pointermove", move);
     };
-  }, [text]);
+  }, [full]);
 
-  const letters = [...text].map((letter, index) => (
+  const letters = [...full].map((letter, index) => (
     // biome-ignore lint/suspicious/noArrayIndexKey: the letters of one word never move
-    <span key={index} data-letter="">
-      {letter}
+    <span key={index} data-letter="" data-empty={index > text.length || undefined}>
+      {letter === " " ? "\u00a0" : letter}
     </span>
   ));
 
   return (
-    <h1 ref={root} className="wordmark" aria-label={text}>
+    <h1 ref={root} className="wordmark" aria-label={full}>
       <span className="wordmark-outline" aria-hidden="true">
         {letters}
       </span>

@@ -8,6 +8,18 @@ where you want them.
 
 **Not published to npm yet.** The API may change until the first release. Requires React 19 or newer.
 
+## Use it
+
+Copy the source. Each component's page in the [gallery](https://ordreth.com/hollow) has a **Source** section with the
+files to take, every file they import included, and the command for the packages they need:
+
+1. put the files in `src/hollow/`, keeping the folders;
+2. install what they import (`@base-ui/react`, and `motion` or `lucide-react` if you take those layers);
+3. import from the folder: `import { Select } from "./hollow/select";`.
+
+Keep the `LICENSE` file with them. A copy does not update itself: take the files again to get a fix. The examples below
+use the package name; with copied files, read `@ordreth/hollow/` as the path to your folder.
+
 ## Three layers
 
 The core is behaviour and accessibility, with no styles:
@@ -94,9 +106,14 @@ scripts/check.sh --fast   # format, lint, types, unit tests
 scripts/check.sh          # everything, in real browsers too
 ```
 
-How to add a component is in [CONTRIBUTING.md](CONTRIBUTING.md), the rules every one follows in
-[ARCHITECTURE.md](ARCHITECTURE.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+How a component is added is in [CONTRIBUTING.md](CONTRIBUTING.md), the rules every one follows in
+[ARCHITECTURE.md](ARCHITECTURE.md). We do not accept contributions at this time.
+
+## Help and legal
+
+[Support](SUPPORT.md), [security](SECURITY.md), [terms of use](TERMS.md) and [privacy](PRIVACY.md). To reach us:
+**contact@ordreth.com**.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). Made by [Ordreth](https://ordreth.com), an independent software studio.

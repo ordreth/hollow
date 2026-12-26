@@ -1,25 +1,23 @@
 import { components, grouped } from "../components";
 import { link, scrollToSection } from "../router";
 import type { ShapeName } from "../scene/shapes";
-import { Nautilus } from "../ui/Nautilus";
 import { Silhouette } from "../ui/Silhouette";
 import { Wordmark } from "../ui/Wordmark";
 import { words } from "../ui/words";
 
 const bar = [
-  "Keyboard, pointer and touch, tried in Chromium, Firefox, WebKit and on a phone.",
+  "Works by keyboard, pointer and touch, with tests written for Chromium, Firefox, WebKit and a phone screen.",
   "Runs under a strict Content Security Policy, and calls nobody.",
   "Each core is about a kilobyte gzipped, on a budget a check enforces.",
   "Renders on a server, and gives way to your own CSS.",
 ];
 
-export function Home({ onPeek, onSearch }: { onPeek: (shape: ShapeName | null) => void; onSearch: () => void }) {
+export function Home({ onPeek }: { onPeek: (shape: ShapeName | null) => void }) {
   const Anatomy = components[0]?.doc?.Anatomy;
   return (
     <>
       <section className="hero">
-        <Nautilus />
-        <Wordmark text="Hollow" />
+        <Wordmark text="Hollow" empty="UI" />
         <p className="hero-line">React components that arrive empty.</p>
         <p className="hero-sub">
           Behaviour and accessibility are inside. Looks, motion and icons go on only where you want them.
@@ -28,10 +26,34 @@ export function Home({ onPeek, onSearch }: { onPeek: (shape: ShapeName | null) =
           <button type="button" className="button button-solid" onClick={() => scrollToSection("collection")}>
             Browse components
           </button>
-          <button type="button" className="button" onClick={onSearch}>
-            Search <kbd>Ctrl K</kbd>
+          <button type="button" className="button" onClick={() => scrollToSection("use")}>
+            Copy the code
           </button>
         </div>
+      </section>
+
+      <section className="wrap section" aria-labelledby="use">
+        <h2 id="use">Copy it into your project</h2>
+        <p className="intro">
+          There is no npm package yet, and you do not need one: each component page has its files, ready to take.
+        </p>
+        <ol className="how">
+          <li>
+            <h3>Pick a component</h3>
+            <p>Open it and go to Source. Choose the layers you want: the core, its styles, icons, motion.</p>
+          </li>
+          <li>
+            <h3>Copy its files</h3>
+            <p>Put them in src/hollow/ and keep the folders, so that they keep finding each other.</p>
+          </li>
+          <li>
+            <h3>Install and import</h3>
+            <p>Run the command the page shows, then import the parts. React 19 or newer.</p>
+          </li>
+        </ol>
+        <a className="button button-solid" {...link("select")}>
+          Start with Select
+        </a>
       </section>
 
       <section className="wrap section" aria-labelledby="collection">

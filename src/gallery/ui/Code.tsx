@@ -9,9 +9,14 @@ const highlighter = createHighlighterCore({
   engine: createJavaScriptRegexEngine(),
 });
 
-type Props = { label: string; lang?: "tsx" | "css" | "shellscript"; children: string };
+type Props = {
+  label: string;
+  lang?: "tsx" | "css" | "shellscript" | "text";
+  children: string;
+  onCopy?: () => void;
+};
 
-function Highlighted({ lang = "tsx", children }: Omit<Props, "label">) {
+function Highlighted({ lang = "tsx", children }: Pick<Props, "lang" | "children">) {
   const { tokens } = use(highlighter).codeToTokens(children, { lang, theme: "gallery" });
   return tokens.map((line, row) => (
     // biome-ignore lint/suspicious/noArrayIndexKey: the lines of one string never move
@@ -26,11 +31,16 @@ function Highlighted({ lang = "tsx", children }: Omit<Props, "label">) {
   ));
 }
 
-export function Code({ label, lang, children }: Props) {
+export function Code({ label, lang, children, onCopy }: Props) {
   const [copied, setCopied] = useState("Copy");
+  // the package is not on npm yet: what is shown imports from the folder the files were copied to
+  const code = children.replaceAll("@ordreth/hollow/", "./hollow/");
   const copy = () =>
-    navigator.clipboard.writeText(children).then(
-      () => setCopied("Copied"),
+    navigator.clipboard.writeText(code).then(
+      () => {
+        setCopied("Copied");
+        onCopy?.();
+      },
       () => setCopied("Copy failed"),
     );
   return (
@@ -41,8 +51,8 @@ export function Code({ label, lang, children }: Props) {
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls has to be reachable by keyboard */}
       <pre tabIndex={0}>
         <code>
-          <Suspense fallback={children}>
-            <Highlighted {...(lang && { lang })}>{children}</Highlighted>
+          <Suspense fallback={code}>
+            <Highlighted {...(lang && { lang })}>{code}</Highlighted>
           </Suspense>
         </code>
       </pre>

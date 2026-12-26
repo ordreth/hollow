@@ -6,6 +6,7 @@ const select = "/__ui.html#/select";
 
 standStill();
 pageChecks(home);
+pageChecks(`${home}#/privacy/pt-br`);
 
 test("gallery: every component has a page, built or not, and back returns", async ({ page }) => {
   await page.goto(home);
@@ -52,6 +53,38 @@ test("gallery: search goes to a section of another page", async ({ page }) => {
   await search.fill("keyboard");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 2, name: "Keyboard" })).toBeInViewport();
+});
+
+test("gallery: a component's files can be copied, with what they import", async ({ page }) => {
+  await page.goto(select);
+  const files = page.getByRole("list", { name: "Files to copy" });
+  await expect(files.getByRole("button", { name: "hollow/styles/tokens.css" })).toBeVisible();
+  await expect(files.getByRole("button", { name: "hollow/select/motion.tsx" })).toBeHidden();
+  await page.getByRole("checkbox", { name: "Motion" }).check();
+  await files.getByRole("button", { name: "hollow/select/motion.tsx" }).click();
+  await expect(page.getByRole("region", { name: "Source: select/motion.tsx" })).toContainText("springPopup");
+});
+
+test("gallery: the documents are linked, the legal ones in both languages", async ({ page }) => {
+  await page.goto(home);
+  const footer = page.getByRole("navigation", { name: "Footer" });
+  for (const [name, heading] of [
+    ["Terms of use", "Terms of use"],
+    ["Privacy", "Privacy policy"],
+    ["Security", "Security policy"],
+    ["Support", "Support"],
+    ["License", "MIT License"],
+    ["Changelog", "Changelog"],
+  ] as const) {
+    await footer.getByRole("link", { name, exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+  }
+  await footer.getByRole("link", { name: "Privacy", exact: true }).click();
+  await page.getByRole("link", { name: "Português" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Política de privacidade" })).toBeVisible();
+  // the translation points back at the text that rules
+  await page.getByRole("link", { name: "texto em inglês" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Privacy policy" })).toBeVisible();
 });
 
 test("gallery: x-ray names the parts", async ({ page }) => {

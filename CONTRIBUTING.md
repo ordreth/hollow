@@ -1,5 +1,7 @@
 # Adding a component
 
+We do not accept contributions at this time. This is the recipe for our own work, and for a fork.
+
 The rules are in [ARCHITECTURE.md](ARCHITECTURE.md). This is the recipe, so that a component does not have to be
 worked out again from the ones before it. `<slug>` is the folder name, as in `src/gallery/components.ts`.
 

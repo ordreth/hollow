@@ -33,3 +33,9 @@ export const link = (slug: string) => ({
 
 export const scrollToSection = (id: string): void =>
   document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth" });
+
+/** A section of the home page, from anywhere in the gallery. */
+export function toHome(id: string): void {
+  if (location.hash.replace(/^#\/?/, "")) navigate("");
+  setTimeout(() => scrollToSection(id), 50);
+}

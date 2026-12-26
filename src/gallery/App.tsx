@@ -2,19 +2,25 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useState } from "react";
 import icon from "../../brand/nautilus.svg?url";
 import { components, grouped } from "./components";
+import { documents, findDocument } from "./documents";
+import { ORDRETH } from "./links";
 import { ComponentPage, Planned, sections } from "./pages/ComponentPage";
+import { DocPage } from "./pages/DocPage";
 import { Home } from "./pages/Home";
 import { link, navigate, scrollToSection, useRoute } from "./router";
 import type { ShapeName } from "./scene/shapes";
 import { Tunnel } from "./scene/Tunnel";
-import { toggleScheme, useScheme } from "./theme";
+import { toggleScheme } from "./theme";
+import { Footer } from "./ui/Footer";
 import { Nav } from "./ui/Nav";
 import { type Entries, Palette } from "./ui/Palette";
+import { Tools } from "./ui/Tools";
 
 export function App() {
   const route = useRoute();
   const component = components.find(({ slug }) => slug === route);
-  const scheme = useScheme();
+  const page = component ? undefined : findDocument(route);
+  const reading = Boolean(component?.doc || page);
   const [searching, setSearching] = useState(false);
   const [xray, setXray] = useState(false);
   const [peek, setPeek] = useState<ShapeName | null>(null);
@@ -27,8 +33,9 @@ export function App() {
   }, [xray]);
 
   useEffect(() => {
-    document.title = component ? `${component.name}, Hollow UI` : "Hollow UI";
-  }, [component]);
+    const title = component?.name ?? page?.doc.title;
+    document.title = title ? `${title}, Hollow UI` : "Hollow UI";
+  }, [component, page?.doc]);
 
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
@@ -69,6 +76,10 @@ export function App() {
       ),
     },
     {
+      value: "Documents",
+      items: documents.map(({ slug, title }) => ({ label: title, hint: "Document", run: () => navigate(slug) })),
+    },
+    {
       value: "Gallery",
       items: [
         { label: "Home", hint: "The collection", run: () => navigate("") },
@@ -81,30 +92,22 @@ export function App() {
   return (
     <>
       {/* behind the home page it fills the screen; behind a component it stays with the title */}
-      <motion.div
-        className={component?.doc ? "world world-title" : "world"}
-        style={{ opacity: component?.doc ? 0.35 : presence }}
-      >
+      <motion.div className={reading ? "world world-title" : "world"} style={{ opacity: reading ? 0.35 : presence }}>
         <Tunnel shape={peek ?? component?.shape ?? "home"} />
       </motion.div>
 
       <header className="top">
-        <a className="brand" {...link("")}>
-          <img src={icon} alt="" width="28" height="28" />
-          Hollow UI
-        </a>
-        <Nav route={route} />
-        <div className="tools">
-          <button type="button" onClick={() => setSearching(true)}>
-            Search
-          </button>
-          <button type="button" aria-pressed={xray} onClick={() => setXray(!xray)}>
-            X-ray
-          </button>
-          <button type="button" onClick={(event) => toggleScheme(event.clientX, event.clientY)}>
-            {scheme === "dark" ? "Light" : "Dark"}
-          </button>
+        <div className="brand">
+          <a {...link("")}>
+            <img src={icon} alt="" width="28" height="28" />
+            Hollow UI
+          </a>
+          <a className="by" href={ORDRETH}>
+            by Ordreth
+          </a>
         </div>
+        <Nav route={route} />
+        <Tools xray={xray} onXray={() => setXray(!xray)} onSearch={() => setSearching(true)} />
       </header>
 
       <main key={route} onPointerLeave={() => setPeek(null)}>
@@ -112,15 +115,14 @@ export function App() {
           <ComponentPage component={component} doc={component.doc} />
         ) : component ? (
           <Planned component={component} />
+        ) : page ? (
+          <DocPage {...page} />
         ) : (
-          <Home onPeek={setPeek} onSearch={() => setSearching(true)} />
+          <Home onPeek={setPeek} />
         )}
       </main>
 
-      <footer>
-        <p aria-hidden="true">Hollow</p>
-        <small>MIT licence. Behaviour by Base UI. Not published yet.</small>
-      </footer>
+      <Footer />
 
       <Palette open={searching} onOpenChange={setSearching} entries={entries} />
     </>

@@ -7,10 +7,12 @@ import { Code } from "../ui/Code";
 import { Keyboard } from "../ui/Keyboard";
 import { Sidebar } from "../ui/Sidebar";
 import { Silhouette } from "../ui/Silhouette";
+import { Source } from "../ui/Source";
 import { Tokens } from "../ui/Tokens";
 import { words } from "../ui/words";
 
 export const sections = [
+  ["source", "Source"],
   ["anatomy", "Anatomy"],
   ["playground", "Playground"],
   ["examples", "Examples"],
@@ -22,7 +24,7 @@ export const sections = [
 type Component = (typeof components)[number];
 
 function Sections() {
-  const [current, setCurrent] = useState("anatomy");
+  const [current, setCurrent] = useState("source");
   useEffect(() => {
     // the section that crosses the upper third is the current one
     const observer = new IntersectionObserver(
@@ -119,6 +121,14 @@ export function ComponentPage({ component, doc }: { component: Component; doc: C
           <Code label="Imports">{doc.importCode}</Code>
         </header>
         <Sections />
+
+        <section className="wrap section" id="source" aria-labelledby="source-title">
+          <h2 id="source-title">Source</h2>
+          <p className="intro">
+            Copy {name} into your project: these are the files the gallery runs. There is no npm package yet.
+          </p>
+          <Source key={slug} slug={slug} />
+        </section>
 
         <section className="wrap section" id="anatomy" aria-labelledby="anatomy-title">
           <h2 id="anatomy-title">Anatomy</h2>

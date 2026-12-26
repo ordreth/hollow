@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./home.css";
 @import "./page.css";
+@import "./chrome.css";
 
 /* Black, white and one cobalt. Each scheme sets the five roles the Ordreth site gives every product (--bg,
    --surface, --text, --primary, --accent); everything else is derived from them. */
@@ -145,17 +146,6 @@ button {
   padding: 1rem 1.5rem;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--display);
-  font-size: 1.15rem;
-  font-variation-settings:
-    "wdth" 110,
-    "wght" 800;
-}
-
 .top nav {
   margin-inline: auto;
   font-size: 0.95rem;
@@ -263,25 +253,6 @@ button {
   .nav-panel {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.tools {
-  display: flex;
-  gap: 0.4rem;
-}
-
-.tools button {
-  padding: 0.35rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
-  background: var(--panel);
-  font-size: 0.85rem;
-}
-
-.tools button[aria-pressed="true"] {
-  border-color: transparent;
-  background: var(--ink);
-  color: var(--bg);
 }
 
 .button {
@@ -541,27 +512,4 @@ button {
     animation: none !important;
     transition: none !important;
   }
-}
-
-footer {
-  overflow: hidden;
-  margin-block-start: 10rem;
-  text-align: center;
-}
-
-footer p {
-  font-family: var(--display);
-  font-size: 27vw;
-  font-variation-settings:
-    "wdth" 100,
-    "wght" 900;
-  line-height: 0.8;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--line);
-}
-
-footer small {
-  display: block;
-  padding: 1.5rem;
-  color: var(--soft);
 }
